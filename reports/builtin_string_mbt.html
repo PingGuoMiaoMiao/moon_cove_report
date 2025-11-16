@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>builtin/string.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>builtin/string.mbt</h1>
+        <h2>83.00% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn unsafe_make_string(length : Int, value : Char) -&gt; String = &quot;$moonbit.unsafe_make_string"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Create new string of &#96;length`, where each character is `value`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(String::make(5,&#39;S'), &quot;SSSSS")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::make(length : Int, value : Char) -&gt; String {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard length &gt;= 0 else { abort(&quot;invalid length") }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if value.to_int() &lt;= 0xFFFF {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    unsafe_make_string(length, value)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let buf = StringBuilder::new(size_hint=2 * length)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for _ in 0..&lt;length {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      buf.write_char(value)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    buf.to_string()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn code_point_of_surrogate_pair(leading : Int, trailing : Int) -&gt; Char {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ((leading - 0xD800) * 0x400 + trailing - 0xDC00 + 0x10000).unsafe_to_char()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the number of Unicode code points (characters) in the string.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// This method counts actual Unicode characters, properly handling surrogate pairs</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// that represent single characters like emojis. For the raw UTF-16 code unit count,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// use &#96;length()` instead.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Examples</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let s = &quot;Hello🤣";</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(s.char_length(), content = &quot;6"); // 6 actual characters</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(s.length(), content = &quot;7");  // 5 ASCII chars + 2 surrogate pairs</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#alias(codepoint_length, deprecated)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::char_length(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start_offset? : Int = 0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end_offset? : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let end_offset = if end_offset is Some(o) { o } else { self.length() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard start_offset &gt;= 0 &amp;&</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    start_offset &lt;= end_offset &amp;&</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    end_offset &lt;= self.length() else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    abort(&quot;invalid start or end index for String::codepoint_length")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for utf16_index = start_offset, char_count = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      utf16_index &lt; end_offset</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      utf16_index = utf16_index + 1, char_count = char_count + 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let c1 = self.unsafe_charcode_at(utf16_index)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if c1.is_leading_surrogate() &amp;& utf16_index + 1 &lt; end_offset {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let c2 = self.unsafe_charcode_at(utf16_index + 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if c2.is_trailing_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        continue utf16_index + 2, char_count + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        abort(&quot;invalid surrogate pair")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    char_count</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#intrinsic(&quot;%string.substring")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::unsafe_substring(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  str : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start~ : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end~ : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; String {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if start == 0 &amp;& end == str.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return str</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = end - start</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let bytes = FixedArray::make(len * 2, Byte::default())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  bytes.blit_from_string(0, str, start, len)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  bytes.unsafe_reinterpret_as_bytes().to_unchecked_string()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a new string containing characters from the original string starting</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// at &#96;start` index up to (but not including) `end` index.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;string` : The source string from which to extract the substring.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;start` : The starting index of the substring (inclusive). Defaults to 0.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;end` : The ending index of the substring (exclusive). Defaults to the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// length of the string.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a new string containing the specified substring.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(&quot;Use &#96;str[:]` or `str[:].to_string()` instead")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::substring(self : String, start? : Int = 0, end? : Int) -&gt; String {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let end = match end {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(end) =&gt; end</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; len</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard start &gt;= 0 &amp;& start &lt;= end && end <= len</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.unsafe_substring(start~, end~)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Iterates over all suffixes of the string as views that reuse the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">127</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// original storage. Surrogate pairs stay intact while advancing.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">128</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::suffixes(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">129</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">130</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  include_empty? : Bool = false,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">131</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Iterator[StringView] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">132</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self[:].suffixes(include_empty~)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">133</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">134</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">135</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">136</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;substring/empty" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">137</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let s = &quot;test"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">138</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(s.substring(start=2, end=2), content=&quot;")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">139</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(s.substring(start=4, end=4), content=&quot;")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">140</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;".substring(), content="")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">141</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">142</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">143</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">144</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;panic substring/invalid_range" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">145</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let s = &quot;test"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">146</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ignore(s.substring(start=-1))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">147</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ignore(s.substring(end=5))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">148</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ignore(s.substring(start=3, end=2))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">149</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">150</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">151</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">152</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;substring/basic" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">153</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;Hello world".substring(start=0, end=5), content="Hello")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">154</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;Hello world".substring(start=6, end=11), content="world")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">155</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;Hello world".substring(start=0), content="Hello world")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">156</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;Hello world".substring(start=6), content="world")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">157</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">158</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">159</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">160</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;substring/boundary" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">161</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;".substring(start=0, end=0), content="")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">162</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;a".substring(start=0, end=1), content="a")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">163</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;abc".substring(start=0), content="abc")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">164</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;abc".substring(start=1), content="bc")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">165</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(&quot;abc".substring(start=0, end=3), content="abc")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">166</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">167</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">168</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">169</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;panic substring/out_of_bounds" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">170</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ignore(&quot;hello".substring(start=-1, end=4))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">171</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ignore(&quot;hello".substring(start=6, end=4))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">172</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ignore(&quot;hello".substring(start=0, end=6))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">173</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">174</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">175</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">176</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Strings are ordered based on shortlex order by their charcodes (code units). This </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">177</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// orders Unicode characters based on their positions in the code charts. This is</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">178</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// not necessarily the same as &quot;alphabetical" order, which varies by language</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">179</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// and locale.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">180</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for String with compare(self, other) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">181</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">182</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match len.compare(other.length()) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">183</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0 =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">184</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      for i in 0..&lt;len {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">185</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let order = self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">186</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          .unsafe_charcode_at(i)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">187</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          .compare(other.unsafe_charcode_at(i))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">188</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        if order != 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">189</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          return order</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">190</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">191</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">192</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">193</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">194</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    order =&gt; order</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">195</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">196</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">197</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">198</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">199</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// The empty string</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">200</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Default for String with default() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">201</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  &quot;"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">202</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">203</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">204</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">205</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;String` holds a sequence of UTF-16 code units encoded in little endian format</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">206</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(&quot;Check &#96;@encoding/utf8.encode`", skip_current_package=false)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">207</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::to_bytes(self : String) -&gt; Bytes {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">208</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let array = FixedArray::make(self.length() * 2, Byte::default())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">209</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  array.blit_from_string(0, self, 0, self.length())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">210</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  array |&gt; unsafe_to_bytes</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">211</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">212</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">213</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">214</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn unsafe_to_bytes(array : FixedArray[Byte]) -&gt; Bytes = &quot;%identity"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">215</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">216</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">217</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts the String into an array of Chars.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">218</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::to_array(self : String) -&gt; Array[Char] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">219</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">220</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  .iter()</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">221</span>
+          <span class="line-count">208</span>
+          <span class="line-content">  .fold(init=Array::new(capacity=self.length()), (rv, c) =&gt; {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">222</span>
+          <span class="line-count">208</span>
+          <span class="line-content">    rv.push(c)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">223</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    rv</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">224</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">225</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">226</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">227</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">228</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator over the Unicode characters in the string.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">229</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">230</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Note: This iterator yields Unicode characters, not Utf16 code units.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">231</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// As a result, the count of characters returned by &#96;iter().count()` may not be equal to the length of the string returned by `length()`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">232</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">233</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">234</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let s = &quot;Hello, World!🤣";</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">235</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(s.iter().count(), 14); // Unicode characters</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">236</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(s.length(), 15); // Utf16 code units</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">237</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">238</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::iter(self : String) -&gt; Iter[Char] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">239</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iter::new(yield_ =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">240</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">241</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for index in 0..&lt;len {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">242</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let c1 = self.unsafe_charcode_at(index)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">243</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if c1.is_leading_surrogate() &amp;& index + 1 &lt; len {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">244</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let c2 = self.unsafe_charcode_at(index + 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">245</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        if c2.is_trailing_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">246</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          let c = code_point_of_surrogate_pair(c1, c2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">247</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          guard yield_(c) is IterContinue else { break IterEnd }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">248</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          continue index + 2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">249</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">250</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">251</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      //TODO: handle garbage input</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">252</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      guard yield_(c1.unsafe_to_char()) is IterContinue else { break IterEnd }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">253</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">254</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">255</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">256</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">257</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">258</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">259</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">260</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator over the Unicode characters in the string.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">261</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">262</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Note: This iterator yields Unicode characters, not Utf16 code units.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">263</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// As a result, the count of characters returned by &#96;iterator().count()` may not be equal to the length of the string returned by `length()`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">264</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">265</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">266</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let s = &quot;Hello, World!🤣";</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">267</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(s.iterator().count(), 14); // Unicode characters</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">268</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(s.length(), 15); // Utf16 code units</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">269</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">270</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::iterator(self : String) -&gt; Iterator[Char] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">271</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">272</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut index = 0</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">273</span>
+          <span class="line-count">17</span>
+          <span class="line-content">  Iterator::new(fn() {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">274</span>
+          <span class="line-count">17</span>
+          <span class="line-content">    guard index &lt; len else { None }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">275</span>
+          <span class="line-count">17</span>
+          <span class="line-content">    let c1 = self.unsafe_charcode_at(index)</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">276</span>
+          <span class="line-count">17</span>
+          <span class="line-content">    if c1.is_leading_surrogate() &amp;& index + 1 &lt; len {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">277</span>
+          <span class="line-count">17</span>
+          <span class="line-content">      let c2 = self.unsafe_charcode_at(index + 1)</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">278</span>
+          <span class="line-count">17</span>
+          <span class="line-content">      if c2.is_trailing_surrogate() {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">279</span>
+          <span class="line-count">17</span>
+          <span class="line-content">        let c = code_point_of_surrogate_pair(c1, c2)</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">280</span>
+          <span class="line-count">17</span>
+          <span class="line-content">        index += 2</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">281</span>
+          <span class="line-count">17</span>
+          <span class="line-content">        return Some(c)</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">282</span>
+          <span class="line-count">17</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">283</span>
+          <span class="line-count">17</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">284</span>
+          <span class="line-count">17</span>
+          <span class="line-content">    index += 1</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">285</span>
+          <span class="line-count">17</span>
+          <span class="line-content">    //TODO: handle garbage input</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">286</span>
+          <span class="line-count">17</span>
+          <span class="line-content">    Some(c1.unsafe_to_char())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">287</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">288</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">289</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">290</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">291</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::iter2(self : String) -&gt; Iter2[Int, Char] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">292</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iter2::new(yield_ =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">293</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">294</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for index = 0, n = 0; index &lt; len; index = index + 1, n = n + 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">295</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let c1 = self.unsafe_charcode_at(index)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">296</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if c1.is_leading_surrogate() &amp;& index + 1 &lt; len {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">297</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let c2 = self.unsafe_charcode_at(index + 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">298</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        if c2.is_trailing_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">299</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          let c = code_point_of_surrogate_pair(c1, c2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">300</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          guard yield_(n, c) is IterContinue else { break IterEnd }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">301</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          continue index + 2, n + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">302</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">303</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">304</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      //TODO: handle garbage input</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">305</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      guard yield_(n, c1.unsafe_to_char()) is IterContinue else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">306</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        break IterEnd</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">307</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">308</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">309</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">310</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">311</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">312</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">313</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">314</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">315</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::iterator2(self : String) -&gt; Iterator2[Int, Char] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">316</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.iterator().iterator2()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">317</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">318</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">319</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">320</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator that yields characters from the end to the start of the string. This function handles</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">321</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Unicode surrogate pairs correctly, ensuring that characters are not split across surrogate pairs.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">322</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">323</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Parameters</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">324</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">325</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - &#96;self` : The input `String` to be iterated in reverse.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">326</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">327</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Returns</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">328</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">329</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - An &#96;Iter[Char]` that yields characters from the end to the start of the string.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">330</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">331</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Behavior</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">332</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">333</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - The function iterates over the string in reverse order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">334</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - If a trailing surrogate is encountered, it checks for a preceding leading surrogate to form a complete Unicode code point.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">335</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - Yields each character or combined code point to the iterator.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">336</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - Stops iteration if the &#96;yield_` function returns `IterEnd`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">337</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">338</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Examples</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">339</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">340</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">341</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let input = &quot;Hello, World!"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">342</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let reversed = input.rev_iter().collect()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">343</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(reversed, [&#39;!', 'd', 'l', 'r', 'o', 'W', ' ', ',', 'o', 'l', 'l', 'e', 'H'])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">344</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">345</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::rev_iter(self : String) -&gt; Iter[Char] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">346</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iter::new(yield_ =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">347</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">348</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for index = len - 1; index &gt;= 0; index = index - 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">349</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let c1 = self.unsafe_charcode_at(index)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">350</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if c1.is_trailing_surrogate() &amp;& index - 1 &gt;= 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">351</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let c2 = self.unsafe_charcode_at(index - 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">352</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        if c2.is_leading_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">353</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          let c = code_point_of_surrogate_pair(c2, c1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">354</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          guard yield_(c) is IterContinue else { break IterEnd }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">355</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          continue index - 2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">356</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">357</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">358</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      // TODO: handle garbage input</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">359</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      guard yield_(c1.unsafe_to_char()) is IterContinue else { break IterEnd }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">360</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">361</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">362</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">363</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">364</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">365</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">366</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">367</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator that yields characters from the end to the start of the string. This function handles</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">368</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Unicode surrogate pairs correctly, ensuring that characters are not split across surrogate pairs.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">369</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">370</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Parameters</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">371</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">372</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - &#96;self` : The input `String` to be iterated in reverse.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">373</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">374</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Returns</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">375</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">376</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - An &#96;Iter[Char]` that yields characters from the end to the start of the string.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">377</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">378</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Behavior</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">379</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">380</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - The function iterates over the string in reverse order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">381</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - If a trailing surrogate is encountered, it checks for a preceding leading surrogate to form a complete Unicode code point.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">382</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - Yields each character or combined code point to the iterator.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">383</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - Stops iteration if the &#96;yield_` function returns `IterEnd`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">384</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">385</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Examples</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">386</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">387</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">388</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let input = &quot;Hello, World!"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">389</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let reversed = input.rev_iterator().collect()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">390</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(reversed, [&#39;!', 'd', 'l', 'r', 'o', 'W', ' ', ',', 'o', 'l', 'l', 'e', 'H'])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">391</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">392</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::rev_iterator(self : String) -&gt; Iterator[Char] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">393</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">394</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut index = len</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">395</span>
+          <span class="line-count">11</span>
+          <span class="line-content">  Iterator::new(fn() {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">396</span>
+          <span class="line-count">11</span>
+          <span class="line-content">    guard index &gt; 0 else { None }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">397</span>
+          <span class="line-count">11</span>
+          <span class="line-content">    index -= 1</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">398</span>
+          <span class="line-count">11</span>
+          <span class="line-content">    let c1 = self.unsafe_charcode_at(index)</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">399</span>
+          <span class="line-count">11</span>
+          <span class="line-content">    if c1.is_trailing_surrogate() &amp;& index - 1 &gt;= 0 {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">400</span>
+          <span class="line-count">11</span>
+          <span class="line-content">      let c2 = self.unsafe_charcode_at(index - 1)</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">401</span>
+          <span class="line-count">11</span>
+          <span class="line-content">      if c2.is_leading_surrogate() {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">402</span>
+          <span class="line-count">11</span>
+          <span class="line-content">        index -= 1</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">403</span>
+          <span class="line-count">11</span>
+          <span class="line-content">        return Some(code_point_of_surrogate_pair(c2, c1))</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">404</span>
+          <span class="line-count">11</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">405</span>
+          <span class="line-count">11</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">406</span>
+          <span class="line-count">11</span>
+          <span class="line-content">    Some(c1.unsafe_to_char())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">407</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">408</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">409</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">410</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">411</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the index of the n-th (zero-indexed) character within the range [start, end).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">412</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn String::offset_of_nth_char_forward(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">413</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">414</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  n : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">415</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start_offset~ : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">416</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end_offset~ : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">417</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Int? {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">418</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard start_offset &gt;= 0 &amp;& start_offset &lt;= end_offset else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">419</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    abort(&quot;Invalid start index")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">420</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">421</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut utf16_offset = start_offset</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">422</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut char_count = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">423</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while utf16_offset &lt; end_offset &amp;& char_count < n {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">424</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let c = self.unsafe_charcode_at(utf16_offset)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">425</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // check if this is a surrogate pair</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">426</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if c.is_leading_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">427</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      utf16_offset = utf16_offset + 2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">428</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">429</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      utf16_offset = utf16_offset + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">430</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">431</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    char_count = char_count + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">432</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">433</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Return None if either:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">434</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // 1. We couldn&#39;t reach the requested character offset</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">435</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // 2. The resulting offset is beyond the end of the string</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">436</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // This handles the empty string case correctly.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">437</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if char_count &lt; n || utf16_offset &gt;= end_offset {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">438</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">439</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">440</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(utf16_offset)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">441</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">442</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">443</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">444</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">445</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the index of the n-th (zero-indexed) character within the range [start, end).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">446</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// self[end] is counted as the 0-th character (though it might not exist if end = self.length()).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">447</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn String::offset_of_nth_char_backward(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">448</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">449</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  n : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">450</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start_offset~ : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">451</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end_offset~ : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">452</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Int? {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">453</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut char_count = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">454</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut utf16_offset = end_offset</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">455</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Iterating backwards from the end of the string. </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">456</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Invariant: utf16_offset always points to the previous character</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">457</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while utf16_offset - 1 &gt;= start_offset &amp;& char_count &lt; n {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">458</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let c = self.unsafe_charcode_at(utf16_offset - 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">459</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if c.is_trailing_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">460</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      utf16_offset = utf16_offset - 2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">461</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">462</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      utf16_offset = utf16_offset - 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">463</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">464</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    char_count = char_count + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">465</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">466</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if char_count &lt; n || utf16_offset < start_offset {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">467</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">468</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">469</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(utf16_offset)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">470</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">471</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">472</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">473</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">474</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the UTF-16 index of the i-th (zero-indexed) Unicode character </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">475</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// within the range [start, end). If i is negative, it returns the index of </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">476</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the (n + i)-th character where n is the number of Unicode characters </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">477</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// in the range [start, end).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">478</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">479</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// This functions assumes that the string is valid UTF-16.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">480</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::offset_of_nth_char(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">481</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">482</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  i : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">483</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start_offset? : Int = 0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">484</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end_offset? : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">485</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Int? {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">486</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let end_offset = if end_offset is Some(o) { o } else { self.length() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">487</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if i &gt;= 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">488</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // forward case</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">489</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.offset_of_nth_char_forward(i, start_offset~, end_offset~)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">490</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">491</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // backward case</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">492</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.offset_of_nth_char_backward(-i, start_offset~, end_offset~)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">493</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">494</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">495</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">496</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">497</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Test if the length of the string is equal to the given length.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">498</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">499</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// This has O(n) complexity where n is the length in the parameter.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">500</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::char_length_eq(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">501</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">502</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  len : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">503</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start_offset? : Int = 0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">504</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end_offset? : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">505</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">506</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let end_offset = if end_offset is Some(o) { o } else { self.length() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">507</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for index = start_offset, count = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">508</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      index &lt; end_offset &amp;& count < len</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">509</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      index = index + 1, count = count + 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">510</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let c1 = self.unsafe_charcode_at(index)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">511</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if c1.is_leading_surrogate() &amp;& index + 1 &lt; end_offset {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">512</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let c2 = self.unsafe_charcode_at(index + 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">513</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if c2.is_trailing_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">514</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        continue index + 2, count + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">515</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">516</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        abort(&quot;invalid surrogate pair")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">517</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">518</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">519</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">520</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    count == len &amp;& index == end_offset</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">521</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">522</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">523</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">524</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">525</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Test if the length of the string is greater than or equal to the given length.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">526</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">527</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// This has O(n) complexity where n is the length in the parameter.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">528</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::char_length_ge(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">529</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : String,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">530</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  len : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">531</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start_offset? : Int = 0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">532</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end_offset? : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">533</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">534</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let end_offset = if end_offset is Some(o) { o } else { self.length() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">535</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for index = start_offset, count = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">536</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      index &lt; end_offset &amp;& count < len</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">537</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      index = index + 1, count = count + 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">538</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let c1 = self.unsafe_charcode_at(index)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">539</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if c1.is_leading_surrogate() &amp;& index + 1 &lt; end_offset {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">540</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let c2 = self.unsafe_charcode_at(index + 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">541</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if c2.is_trailing_surrogate() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">542</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        continue index + 2, count + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">543</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">544</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        abort(&quot;invalid surrogate pair")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">545</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">546</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">547</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">548</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    count &gt;= len</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">549</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">550</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">551</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">552</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">553</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Performs a lexicographical comparison of two strings.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">554</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">555</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// This method compares the strings character by character (UTF-16 code unit by code unit),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">556</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// similar to Java&#39;s &#96;String.compareTo()`. Unlike the `Compare` trait implementation which</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">557</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// uses shortlex order (shorter strings come first), this method compares based purely on</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">558</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// character values until a difference is found or one string is exhausted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">559</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">560</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Returns</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">561</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">562</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - A negative integer if &#96;self` is lexicographically less than `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">563</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - Zero if &#96;self` is lexicographically equal to `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">564</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - A positive integer if &#96;self` is lexicographically greater than `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">565</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">566</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">567</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">568</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">569</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(&quot;ab".lexical_compare("abc"), content="-1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">570</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(&quot;abc".lexical_compare("ab"), content="1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">571</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(&quot;abc".lexical_compare("abc"), content="0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">572</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(&quot;abc".lexical_compare("abd"), content="-1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">573</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">574</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">575</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Note</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">576</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">577</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Since MoonBit strings are UTF-16 encoded (like Java), this comparison operates on</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">578</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// UTF-16 code units, not Unicode code points. Surrogate pairs (used for characters</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">579</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// outside the Basic Multilingual Plane) are compared as individual code units.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">580</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::lexical_compare(self : String, other : String) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">581</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self[:].lexical_compare(other[:])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">582</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">583</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">584</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">585</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Convert char array to string.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">586</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">587</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">588</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let s = String::from_array([&#39;H', 'e', 'l', 'l', 'o'])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">589</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(s, &quot;Hello")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">590</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">591</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">592</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Do not convert large datas to &#96;Array[Char]` and build a string with `String::from_array`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">593</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">594</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// For efficiency considerations, it&#39;s recommended to use &#96;Buffer` instead.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">595</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::from_array(chars : ArrayView[Char]) -&gt; String {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">596</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let buf = StringBuilder::new(size_hint=chars.length() * 4)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">597</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for c in chars {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">598</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    buf.write_char(c)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">599</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">600</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  buf.to_string()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">601</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">602</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">603</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">604</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Convert char iterator to string,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">605</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::from_iter(iter : Iter[Char]) -&gt; String {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">606</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let buf = StringBuilder::new()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">607</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for c in iter {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">608</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    buf.write_char(c)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">609</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">610</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  buf.to_string()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">611</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">612</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">613</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">614</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Convert char iterator to string,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">615</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn String::from_iterator(iter : Iterator[Char]) -&gt; String {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">616</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let buf = StringBuilder::new()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">617</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for c in iter {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">618</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    buf.write_char(c)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">619</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">620</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  buf.to_string()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">621</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">622</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

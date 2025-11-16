@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>math/scalbn.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>math/scalbn.mbt</h1>
+        <h2>100% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// origin: FreeBSD /usr/src/lib/msun/src/e_powf.c */</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// ====================================================</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Developed at SunPro, a Sun Microsystems, Inc. business.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Permission to use, copy, modify, and distribute this</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// software is freely granted, provided that this notice</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// is preserved.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// ====================================================</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn scalbn(x : Double, exp : Int) -&gt; Double {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut n = exp</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut y : Double = x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if n &gt; 1023 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    y *= 0x1.0p1023</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n -= 1023</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if n &gt; 1023 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      y *= 0x1.0p1023</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n -= 1023</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if n &gt; 1023 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        n = 1023</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else if n &lt; -1022 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // make sure final n &lt; -53 to avoid double</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // rounding in the subnormal range</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    y *= 0x1.0p-1022 * 0x1.0p53</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n += 1022 - 53</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if n &lt; -1022 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      y *= 0x1.0p-1022 * 0x1.0p53</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n += 1022 - 53</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if n &lt; -1022 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        n = -1022</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let ui = (0x3ff + n).to_uint64() &lt;< 52</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  return y * ui.reinterpret_as_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculcates x * 2 **n where x is a single-precision floating number and n is an integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - &#96;y` - The floating number to be scaled.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// - &#96;exp` - The exponent to scale by.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the scaled floating number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(1.5, 2), content=&quot;6")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(2, -1), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(3, 0), content=&quot;3")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(1, 128), content=&quot;Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(1, -150), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(1, 254), content=&quot;Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(@float.not_a_number, 1), content=&quot;NaN")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(-2, 1), content=&quot;-4")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.scalbnf(-2, 128), content=&quot;-Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn scalbnf(y : Float, exp : Int) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut y = y</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut n = exp</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if n &gt; 127 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    y *= (0x1.0p127 : Float)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n -= 127</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if n &gt; 127 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      y *= (0x1.0p127 : Float)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n -= 127</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if n &gt; 127 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        n = 127</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else if n &lt; -126 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    y *= (0x1.0p-126 : Float) * 0x1.0p24</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n += 126 - 24</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if n &lt; -126 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      y *= (0x1.0p-126 : Float) * 0x1.0p24</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n += 126 - 24</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if n &lt; -126 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        n = -126</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let u = (0x7f + n) &lt;< 23</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  return y * Float::reinterpret_from_int(u)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;scalbn" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(1.5, 2), content=&quot;6")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(2.0, -1), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(3.0, 0), content=&quot;3")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(1.0, 1024), content=&quot;Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(1.0, -1023), content=&quot;1.1125369292536007e-308")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(1.0, 2047), content=&quot;Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(1.0, -1992), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(1.0, 3070), content=&quot;Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(1.0, -2961), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(@double.infinity, 10), content=&quot;Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(@double.not_a_number, 10), content=&quot;NaN")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(scalbn(0.0, 10), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">127</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>math/algebraic.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>math/algebraic.mbt</h1>
+        <h2>88.88% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// origin: FreeBSD /usr/src/lib/msun/src/s_cbrtf.c</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Debugged and optimized by Bruce D. Evans.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// ====================================================</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Developed at SunPro, a Sun Microsystems, Inc. business.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Permission to use, copy, modify, and distribute this</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// software is freely granted, provided that this notice</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// is preserved.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// ====================================================</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// origin: boost_1_81_0/boost/math/special_functions/hypot.hpp</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// This implementation is inspired by the hypot function from the Boost C++ Libraries.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Original Boost implementation (C) Copyright John Maddock 2005-2006.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Boost Software License, Version 1.0. (See accompanying file</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// LICENSE_1_0.txt or copy at http://www.boost.org/LICENSE_1_0.txt)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// The algorithm has been adapted and implemented independently in this code.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculates the cube root of a number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Examples</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@math.cbrtf(1), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@math.cbrtf(27), content=&quot;3")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@math.cbrtf(125), content=&quot;5")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@math.cbrtf(1000), content=&quot;10")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn cbrtf(x : Float) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let b1 : UInt = 709958130 // B1 = (127-127.0/3-0.03306235651)*2**23 */</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let b2 : UInt = 642849266 // B2 = (127-127.0/3-24/3-0.03306235651)*2**23 */</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut ui : UInt = x.reinterpret_as_uint()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut hx : UInt = ui &amp; 0x7fffffff</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if hx &gt;= 0x7f800000 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // cbrt(NaN,INF) is itx</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return x + x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // rough cbrt to 5 bits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if hx &lt; 0x00800000 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // zero or subnormal?</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if hx == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } // cbrt(+-0) is itx</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    ui = (x * (0x1.0p24 : Float)).reinterpret_as_uint()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    hx = ui &amp; 0x7fffffff</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    hx = hx / 3 + b2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    hx = hx / 3 + b1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ui = ui &amp; 0x80000000</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ui = ui | hx</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  //</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // First step Newton iteration (solving t*t-x/t == 0) to 16 bits.  In</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // double precision so that its terms can be arranged for efficiency</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // without causing overflow or underflow.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  //</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let dx = x.to_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let t = Float::reinterpret_from_uint(ui).to_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let r = t * t * t</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let t = t * (dx + dx + r) / (dx + r + r)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  //</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Second step Newton iteration to 47 bits.  In double precision for</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // efficiency and accuracy.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  //</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let r = t * t * t</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let t = t * (dx + dx + r) / (dx + r + r)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // rounding to 24 bits is perfect in round-to-nearest mode</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Float::from_double(t)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculates the the square root of the sum of the squares of its arguments.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;x` : The number to be used as the first argument.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;y` : The number to be used as the second argument.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the hypotenuse of a right-angled triangle whose legs are &#96;x` and `y`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Examples</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@math.hypotf(3, 4), content=&quot;5")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@math.hypotf(5, 12), content=&quot;13")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@math.hypotf(8, 15), content=&quot;17")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn hypotf(x : Float, y : Float) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let epsilon : Float = 1.1920928955078125e-7</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let x = x.abs()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let y = y.abs()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if x.is_inf() || y.is_inf() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return @float.infinity</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let (x, y) = if y &gt; x { (y, x) } else { (x, y) }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if x * epsilon &gt;= y {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let rat = y / x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  x * (rat * rat + 1.0).sqrt()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

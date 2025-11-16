@@ -28,21 +28,35 @@ cd coverage-reporter
 
 # 安装依赖
 ```bash
-moon install
+moon update
 ```
 
 ## 🏃 快速开始
-# 生成覆盖率报告
+- 在被测项目（例如 core）根目录导出 Bisect 文本（推荐官方方式）
 ```bash
-moon run main coverage.lcov src/ reports/
+moon coverage report > /absolute/path/to/bisect.coverage
+```
+- 生成 HTML 报告（位置参数用法）
+```bash
+moon run main /absolute/path/to/bisect.coverage /absolute/path/to/src /absolute/path/to/reports
+```
+- 生成 HTML 报告（flags 用法，等价）
+```bash
+moon run main -c /absolute/path/to/bisect.coverage -s /absolute/path/to/src -o /absolute/path/to/reports
+```
+- 额外打印某目录聚合覆盖率（例如 core 目录）
+```bash
+moon run main -c /path/bisect.coverage -s /path/src -o /path/reports -d /path/core
 ```
 
 ## ⚙️ 参数说明
-| 参数          | 说明                 | 示例值        |
-|---------------|----------------------|--------------|
-| coverage_path | Bisect 覆盖率文件路径 | coverage.lcov |
-| source_dir    | 源代码目录           | src/         |
-| output_dir    | 报告输出目录         | reports/     |
+| 参数/选项            | 说明                          | 示例值                    |
+|---------------------|-------------------------------|--------------------------|
+| coverage_path / -c  | Bisect 覆盖率文件或目录路径    | /abs/path/bisect.coverage |
+| source_dir   / -s   | 源代码目录                     | /abs/path/src            |
+| output_dir   / -o   | 报告输出目录                   | /abs/path/reports        |
+| dir_coverage / -d   | 额外统计的目录（可选）         | /abs/path/core           |
+| --verbose / -v      | 打印详细日志（可选）           |                          |
 
 reports/
 
@@ -65,48 +79,17 @@ xdg-open reports/index.html
 ```
 
 ## 🛠️ 高级用法
-# 合并多个覆盖率文件
+- 目录作为覆盖率输入（自动合并其中 .txt/.lcov）
 ```bash
-moon run merge file1.lcov file2.lcov merged.lcov
+moon run main -c /abs/path/coverage_dir -s /abs/path/src -o /abs/path/reports
 ```
-
-# 导出为CSV格式
-```
-moon run export coverage.lcov coverage.csv
-```
-
-# 查看帮助
-```
-moon run main --help
-```
+注意：Moon 生成的原始分片文件多数不是 Bisect v4 文本，推荐先用 `moon coverage report` 汇总为单文件再解析。
 
 ## ⚠️ 常见问题
-# 问题：源文件找不到
-​​解决：​​ 尝试以下方法：
-
-# 1. 使用相对路径
-```bash
-moon run main coverage.lcov . reports/
-```
-
-# 2. 确保源文件存在
-```bash
-ls -la src/
-```
-
-# 3. 检查覆盖率文件中的路径
-```
-cat coverage.lcov | grep "SF:"
-```
-问题：权限错误
-​​解决：​​
-
-# 确保有输出目录的写入权限
-```bash
-sudo chmod -R 777 reports/
-```
-问题：覆盖率数据解析失败
-​​解决：​​ 检查覆盖率文件格式是否为 Bisect v4 格式
+- **源文件找不到**：确认 `-s/--src` 为项目根（或包含源码的根），本工具已内置 basename 和递归匹配增强。
+- **目录输入无效文件**：确保为标准 Bisect 文本；若非标准请先执行 `moon coverage report > bisect.coverage`。
+- **权限问题**：确保输出目录可写，必要时 `sudo chmod -R 777 /abs/path/reports`。
+- **解析失败（missing header）**：说明输入不是 Bisect v4 文本，请用 `moon coverage report` 导出。
 
 ## 📊 报告示例
 
@@ -124,9 +107,9 @@ GitHub Issues: https://github.com/PingGuoMiaoMiao/coverage-reporter/issues
 •
 邮箱: 3226742838@qq.com
 
-💡 提示：使用 --verbose参数查看详细日志：
+💡 提示：使用 --verbose 参数查看详细日志：
 ```bash
-moon run main coverage.lcov src/ reports/ --verbose
+moon run main -c /path/bisect.coverage -s /path/src -o /path/reports -v
 ```
 📜 许可证
 本项目采用 Apache-2.0 许可证。详情请参阅 LICENSE。

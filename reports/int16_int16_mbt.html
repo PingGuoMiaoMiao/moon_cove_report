@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>int16/int16.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>int16/int16.mbt</h1>
+        <h2>90.00% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub let max_value : Int16 = 32767</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub let min_value : Int16 = -32768</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Add for Int16 with add(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() + that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Sub for Int16 with sub(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() - that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Mul for Int16 with mul(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() * that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Div for Int16 with div(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() / that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Mod for Int16 with mod(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() % that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Eq for Int16 with equal(self, that) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_int() == that.to_int()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for Int16 with compare(self, that) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_int().compare(that.to_int())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Hash for Int16 with hash_combine(self, hasher) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hasher.combine_int(self.to_int())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Shl for Int16 with shl(self : Int16, that : Int) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() &lt;< that).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Shr for Int16 with shr(self : Int16, that : Int) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() &gt;> that).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl BitOr for Int16 with lor(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() | that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl BitAnd for Int16 with land(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() &amp; that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl BitXOr for Int16 with lxor(self : Int16, that : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self.to_int() ^ that.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Neg for Int16 with neg(self : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (-self.to_int()).to_int16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Int16::abs(self : Int16) -&gt; Int16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self &lt; 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    -self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Default for Int16 with default() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl ToJson for Int16 with to_json(self : Int16) -&gt; Json {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Json::number(self.to_int().to_double())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// reinterpret as an unsigned integer with binary complement</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Int16::reinterpret_as_uint16(self : Int16) -&gt; UInt16 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_int().to_uint16()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

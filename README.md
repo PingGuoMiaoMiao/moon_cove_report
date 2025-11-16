@@ -28,21 +28,35 @@ cd coverage-reporter
 
 # Install dependencies
 ```bash
-moon install
+moon update
 ```
 
-## 🏃quick start
-# Generate coverage report
+## 🏃 Quick Start
+- Export Bisect textual coverage (recommended)
 ```bash
-moon run main coverage.lcov src/ reports/
+moon coverage report > /absolute/path/to/bisect.coverage
+```
+- Generate HTML report (positional args)
+```bash
+moon run main /absolute/path/to/bisect.coverage /absolute/path/to/src /absolute/path/to/reports
+```
+- Generate HTML report (flags, equivalent)
+```bash
+moon run main -c /absolute/path/to/bisect.coverage -s /absolute/path/to/src -o /absolute/path/to/reports
+```
+- Additionally print aggregated coverage for a directory (e.g. core)
+```bash
+moon run main -c /path/bisect.coverage -s /path/src -o /path/reports -d /path/core
 ```
 
-## ⚙️ Parameter description
-| parameter          | illustrate                 | Example value        |
-|---------------|----------------------|--------------|
-| coverage_path | Bisect Coverage file path | coverage.lcov |
-| source_dir    | Source code directory           | src/         |
-| output_dir    | Report output directory         | reports/     |
+## ⚙️ Parameters
+| Param / Flag         | Description                         | Example                      |
+|----------------------|-------------------------------------|------------------------------|
+| coverage_path / -c   | Bisect coverage file or directory   | /abs/path/bisect.coverage    |
+| source_dir   / -s    | Source directory                    | /abs/path/src                |
+| output_dir   / -o    | Output directory                    | /abs/path/reports            |
+| dir_coverage / -d    | Aggregate coverage for this dir     | /abs/path/core               |
+| --verbose    / -v    | Verbose logging (optional)          |                              |
 
 reports/
 
@@ -64,49 +78,18 @@ start reports/index.html
 xdg-open reports/index.html
 ```
 
-## 🛠️ Advanced usage
-# Merge multiple coverage files
+## 🛠️ Advanced
+- Use a directory as coverage input (auto merges .txt/.lcov inside)
 ```bash
-moon run merge file1.lcov file2.lcov merged.lcov
+moon run main -c /abs/path/coverage_dir -s /abs/path/src -o /abs/path/reports
 ```
-
-# Export to CSV format
-```
-moon run export coverage.lcov coverage.csv
-```
-
-# View help
-```
-moon run main --help
-```
+Note: Moon’s raw split files are often not Bisect v4 text. Prefer exporting a single Bisect file via `moon coverage report` first.
 
 ## ⚠️ FAQ
-# Problem: Source file not found
-Solution: Try the following:
-
-# 1. Use relative paths
-```bash
-moon run main coverage.lcov . reports/
-```
-
-# 2. Make sure the source file exists
-```bash
-ls -la src/
-```
-
-# 3. Check the paths in the coverage file
-```
-cat coverage.lcov | grep "SF:"
-```
-Problem: Permission Error
-Solved：​​
-
-# Make sure you have write permissions to the output directory
-```bash
-sudo chmod -R 777 reports/
-```
-Problem: Coverage data parsing failed
-Solution: Check if the coverage file format is Bisect v4
+- **Source file not found**: ensure `-s/--src` points to your project root (or source root); resolver includes basename + recursive search.
+- **Invalid directory inputs**: make sure inputs are standard Bisect text; otherwise run `moon coverage report > bisect.coverage` first.
+- **Permission error**: ensure output dir is writable; if needed `sudo chmod -R 777 /abs/path/reports`.
+- **Parsing failed (missing header)**: input is not Bisect v4 text; export with `moon coverage report`.
 
 ## 📊 Report Example
 
@@ -124,9 +107,9 @@ GitHub Issues: https://github.com/PingGuoMiaoMiao/coverage-reporter/issues
 •
 Mail: 3226742838@qq.com
 
-💡 Tip: Use the --verbose parameter to view detailed logs:
+💡 Tip: Use --verbose for detailed logs:
 ```bash
-moon run main coverage.lcov src/ reports/ --verbose
+moon run main -c /path/bisect.coverage -s /path/src -o /path/reports -v
 ```
 📜 license
 This project is licensed under the Apache 2.0 License. See LICENSE for details.

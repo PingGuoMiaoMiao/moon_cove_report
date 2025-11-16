@@ -1,0 +1,3475 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>strconv/decimal.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>strconv/decimal.mbt</h1>
+        <h2>98.85% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Maximum shift that we can do in one pass without overflow.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// We have to be able to accommodate 9 &lt;< max_shift.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">let max_shift = 59</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Decimal power of ten to binary power of two.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// The Ith entry (starting at I = 0) is the largest power of 2 less than (10 ** I)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">let powtab : ReadOnlyArray[Int] = [</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  1, 3, 6, 9, 13, 16, 19, 23, 26, 29, 33, 36, 39, 43, 46, 49, 53, 56, 59,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::new_priv() -&gt; Decimal {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    digits: FixedArray::make(800, Byte::default()),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    digits_num: 0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    decimal_point: 0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    negative: false,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    truncated: false,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::from_int64_priv(v : Int64) -&gt; Decimal {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let d = Decimal::new_priv()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  d.assign(v)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  d</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn parse_decimal_priv(str : StringView) -&gt; Decimal raise StrConvError {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  parse_decimal_from_view(str)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn parse_decimal_from_view(str : StringView) -&gt; Decimal raise StrConvError {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let d = Decimal::new_priv()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut has_dp = false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut has_digits = false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // read sign</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let rest = match str {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    [&#39;-', .. rest] =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      d.negative = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    [&#39;+', .. rest] =&gt; rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    _ =&gt; str</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // read digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let rest = loop rest {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    [&#39;_', .. rest] =&gt; continue rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    [&#39;.', .. rest] =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      guard !has_dp else { syntax_err() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      has_dp = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      d.decimal_point = d.digits_num</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      continue rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    [&#39;0'..='9' as digit, .. rest] =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      has_digits = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if digit == &#39;0' &amp;& d.digits_num == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        // ignore leading zeros</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        d.decimal_point -= 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        continue rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if d.digits_num &lt; d.digits.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        d.digits[d.digits_num] = (digit.to_int() - &#39;0').to_byte()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        d.digits_num += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else if digit != &#39;0' {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        d.truncated = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      continue rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    rest =&gt; rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard has_digits else { syntax_err() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if !has_dp {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    d.decimal_point = d.digits_num</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // read exponent part</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let rest = match rest {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    [&#39;e' | 'E', .. rest] =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let mut exp_sign = 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let rest = match rest {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        [&#39;+', .. rest] =&gt; rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        [&#39;-', .. rest] =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          exp_sign = -1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        rest =&gt; rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      guard rest is [&#39;0'..='9', ..] else { syntax_err() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let mut exp = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let rest = loop rest {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        [&#39;_', .. rest] =&gt; continue rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        [&#39;0'..='9' as digit, .. rest] =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          exp = exp * 10 + (digit.to_int() - &#39;0')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          continue rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        rest =&gt; rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      d.decimal_point += exp_sign * exp</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    rest =&gt; rest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // finish</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard rest is [] else { syntax_err() }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  d.trim()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  d</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">127</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">128</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::to_double_priv(self : Decimal) -&gt; Double raise StrConvError {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">129</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut exponent = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">130</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut mantissa = 0L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">131</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // check the underflow and overflow</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">132</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Double: 1.79769e+308 (10^308) - 2.22507e-308 (10^-308)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">133</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.digits_num == 0 || self.decimal_point &lt; -330 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">134</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // zero</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">135</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    mantissa = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">136</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    exponent = double_info.bias</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">137</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let bits = assemble_bits(mantissa, exponent, self.negative)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">138</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return bits.reinterpret_as_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">139</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">140</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.decimal_point &gt; 310 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">141</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // overflow</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">142</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    range_err()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">143</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">144</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">145</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // scale by powers of 2 until in range [0.5 .. 1]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">146</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // right shift</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">147</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while self.decimal_point &gt; 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">148</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let mut n = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">149</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if self.decimal_point &gt;= powtab.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">150</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n = 60</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">151</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">152</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n = powtab[self.decimal_point]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">153</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">154</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.shift_priv(-n)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">155</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    exponent += n</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">156</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">157</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // left shift</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">158</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while self.decimal_point &lt; 0 ||</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">159</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        (self.decimal_point == 0 &amp;& self.digits[0].to_int() &lt; 5) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">160</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let mut n = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">161</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if -self.decimal_point &gt;= powtab.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">162</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n = 60</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">163</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">164</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      n = powtab[-self.decimal_point]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">165</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">166</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.shift_priv(n)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">167</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    exponent -= n</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">168</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">169</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">170</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // normalized floating point range is [1, 2), current [0.5, 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">171</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // should decrease the exponent by 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">172</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  exponent -= 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">173</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">174</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // minimum representable exponent is bias + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">175</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // if the exponent is smaller, move it up and shift decimal accordingly</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">176</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if exponent &lt; double_info.bias + 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">177</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let n = double_info.bias + 1 - exponent</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">178</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.shift_priv(-n)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">179</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    exponent += n</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">180</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">181</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if exponent - double_info.bias &gt;= (1 &lt;< double_info.exponent_bits) - 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">182</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // overflow</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">183</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    range_err()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">184</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">185</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">186</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // multiply by (2 ** precision) and round to get mantissa</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">187</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // extract mantissa_bits + 1 bits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">188</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.shift_priv(double_info.mantissa_bits + 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">189</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  mantissa = self.rounded_integer()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">190</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">191</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // rounding might have added a bit, shift down.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">192</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if mantissa == 2L &lt;< double_info.mantissa_bits {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">193</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    mantissa = mantissa &gt;> 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">194</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    exponent += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">195</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if exponent - double_info.bias &gt;= (1 &lt;< double_info.exponent_bits) - 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">196</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      // overflow</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">197</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      range_err()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">198</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">199</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">200</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">201</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // denormalized</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">202</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if (mantissa &amp; (1L &lt;< double_info.mantissa_bits)) == 0L {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">203</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    exponent = double_info.bias</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">204</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">205</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">206</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // combining the 52 mantissa bits with the 11 exponent bits and 1 sign bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">207</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let bits = assemble_bits(mantissa, exponent, self.negative)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">208</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  bits.reinterpret_as_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">209</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">210</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">211</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">212</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::shift_priv(self : Decimal, s : Int) -&gt; Unit {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">213</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.digits_num == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">214</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">215</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">216</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut s = s</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">217</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if s &gt; 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">218</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    while s &gt; max_shift {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">219</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.left_shift(max_shift)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">220</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      s -= max_shift</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">221</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">222</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.left_shift(s)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">223</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">224</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if s &lt; 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">225</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    while s &lt; -max_shift {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">226</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.right_shift(max_shift)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">227</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      s += max_shift</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">228</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">229</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.right_shift(-s)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">230</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">231</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">232</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">233</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">234</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn assemble_bits(mantissa : Int64, exponent : Int, negative : Bool) -&gt; Int64 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">235</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let biased_exp = exponent - double_info.bias</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">236</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // set the mantissa bits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">237</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut bits = mantissa &amp; ((1L &lt;< double_info.mantissa_bits) - 1L)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">238</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // set the exponent bits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">239</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let exp_bits = (biased_exp &amp; ((1 &lt;< double_info.exponent_bits) - 1)).to_int64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">240</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  bits = bits | (exp_bits &lt;< double_info.mantissa_bits)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">241</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // set the sign bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">242</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if negative {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">243</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    bits = bits | (1L &lt;< double_info.mantissa_bits << double_info.exponent_bits)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">244</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">245</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  bits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">246</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">247</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">248</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">249</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Extract a rounded 64bit integer</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">250</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::rounded_integer(self : Decimal) -&gt; Int64 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">251</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.decimal_point &gt; 20 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">252</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return 0xFFFFFFFFFFFFFFFFL</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">253</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">254</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut n = 0L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">255</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut i = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">256</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while i &lt; self.decimal_point &amp;& i < self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">257</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n = n * 10L + self.digits[i].to_int64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">258</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    i += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">259</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">260</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while i &lt; self.decimal_point {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">261</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n *= 10L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">262</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    i += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">263</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">264</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.should_round_up(self.decimal_point) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">265</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n += 1L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">266</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">267</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  n</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">268</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">269</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">270</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">271</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Check if truncate at d digits should round up.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">272</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Typically, when rounding a decimal fraction to an integer, 7.3 rounds down to 7 and 7.6 rounds up to 8. </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">273</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Rounding numbers like 7.5, half-way between two integers, will round to even.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">274</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::should_round_up(self : Decimal, d : Int) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">275</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if d &lt; 0 || d &gt;= self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">276</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">277</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">278</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.digits[d].to_int() == 5 &amp;& d + 1 == self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">279</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // half-way between two integers</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">280</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // if truncated, the real value is higher than stored value, round up.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">281</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if self.truncated {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">282</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">283</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">284</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // round to even</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">285</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return d &gt; 0 &amp;& self.digits[d - 1].to_int() % 2 != 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">286</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">287</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // normal case</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">288</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.digits[d].to_int() &gt;= 5</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">289</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">290</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">291</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">292</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Assign a Int64 value to decimal.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">293</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::assign(self : Decimal, v : Int64) -&gt; Unit {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">294</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let buf = FixedArray::make(24, Byte::default())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">295</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">296</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // write value to buf</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">297</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut n = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">298</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut v = v</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">299</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while v &gt; 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">300</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let v1 = v / 10</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">301</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    buf[n] = (v - v1 * 10).to_byte()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">302</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    n += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">303</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    v = v1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">304</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">305</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">306</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // reverse the buf</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">307</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.digits_num = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">308</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for i = n - 1; i &gt;= 0; i = i - 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">309</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.digits[self.digits_num] = buf[i]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">310</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.digits_num += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">311</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">312</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.decimal_point = self.digits_num</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">313</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.trim()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">314</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">315</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">316</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">317</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Binary shift right by s bits.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">318</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::right_shift(self : Decimal, s : Int) -&gt; Unit {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">319</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut read_index = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">320</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut write_index = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">321</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">322</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // read enough leading digits to start a shift</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">323</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut acc = 0UL</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">324</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while acc &gt;> s == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">325</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if read_index &gt;= self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">326</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      while acc &gt;> s == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">327</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        acc *= 10</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">328</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        read_index += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">329</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">330</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      break</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">331</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">332</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let d = self.digits[read_index]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">333</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc = acc * 10 + d.to_int64().reinterpret_as_uint64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">334</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    read_index += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">335</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">336</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.decimal_point -= read_index - 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">337</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">338</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // read a digit and output a shifted digit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">339</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mask = (1UL &lt;< s) - 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">340</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while read_index &lt; self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">341</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // output (acc &gt;> s)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">342</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let out = acc &gt;> s</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">343</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.digits[write_index] = out.to_byte()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">344</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    write_index += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">345</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // contract</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">346</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc = acc &amp; mask</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">347</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // expand</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">348</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let d = self.digits[read_index]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">349</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc = acc * 10 + d.to_int64().reinterpret_as_uint64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">350</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    read_index += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">351</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">352</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">353</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // output extra digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">354</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while acc &gt; 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">355</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let out = acc &gt;> s</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">356</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if write_index &lt; self.digits.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">357</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.digits[write_index] = out.to_byte()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">358</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      write_index += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">359</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else if out &gt; 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">360</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.truncated = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">361</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">362</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc = acc &amp; mask</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">363</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc = acc * 10</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">364</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">365</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">366</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // update and trim</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">367</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.digits_num = write_index</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">368</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.trim()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">369</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">370</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">371</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">372</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Cheat sheet for left shift: table indexed by shift count giving</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">373</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// number of new digits that will be introduced by that shift.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">374</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// left_shift_cheats[s] = (new digits num, (5 ** s))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">375</span>
+          <span class="line-count">0</span>
+          <span class="line-content">let left_shift_cheats : ReadOnlyArray[(Int, String)] = [</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">376</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (0, &quot;"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">377</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (1, &quot;5"), // * 2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">378</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (1, &quot;25"), // * 4</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">379</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (1, &quot;125"), // * 8</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">380</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (2, &quot;625"), // * 16</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">381</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (2, &quot;3125"), // * 32</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">382</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (2, &quot;15625"), // * 64</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">383</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (3, &quot;78125"), // * 128</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">384</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (3, &quot;390625"), // * 256</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">385</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (3, &quot;1953125"), // * 512</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">386</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (4, &quot;9765625"), // * 1024</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">387</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (4, &quot;48828125"), // * 2048</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">388</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (4, &quot;244140625"), // * 4096</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">389</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (4, &quot;1220703125"), // * 8192</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">390</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (5, &quot;6103515625"), // * 16384</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">391</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (5, &quot;30517578125"), // * 32768</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">392</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (5, &quot;152587890625"), // * 65536</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">393</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (6, &quot;762939453125"), // * 131072</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">394</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (6, &quot;3814697265625"), // * 262144</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">395</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (6, &quot;19073486328125"), // * 524288</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">396</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (7, &quot;95367431640625"), // * 1048576</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">397</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (7, &quot;476837158203125"), // * 2097152</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">398</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (7, &quot;2384185791015625"), // * 4194304</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">399</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (7, &quot;11920928955078125"), // * 8388608</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">400</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (8, &quot;59604644775390625"), // * 16777216</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">401</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (8, &quot;298023223876953125"), // * 33554432</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">402</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (8, &quot;1490116119384765625"), // * 67108864</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">403</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (9, &quot;7450580596923828125"), // * 134217728</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">404</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (9, &quot;37252902984619140625"), // * 268435456</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">405</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (9, &quot;186264514923095703125"), // * 536870912</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">406</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (10, &quot;931322574615478515625"), // * 1073741824</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">407</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (10, &quot;4656612873077392578125"), // * 2147483648</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">408</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (10, &quot;23283064365386962890625"), // * 4294967296</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">409</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (10, &quot;116415321826934814453125"), // * 8589934592</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">410</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (11, &quot;582076609134674072265625"), // * 17179869184</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">411</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (11, &quot;2910383045673370361328125"), // * 34359738368</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">412</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (11, &quot;14551915228366851806640625"), // * 68719476736</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">413</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (12, &quot;72759576141834259033203125"), // * 137438953472</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">414</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (12, &quot;363797880709171295166015625"), // * 274877906944</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">415</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (12, &quot;1818989403545856475830078125"), // * 549755813888</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">416</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (13, &quot;9094947017729282379150390625"), // * 1099511627776</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">417</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (13, &quot;45474735088646411895751953125"), // * 2199023255552</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">418</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (13, &quot;227373675443232059478759765625"), // * 4398046511104</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">419</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (13, &quot;1136868377216160297393798828125"), // * 8796093022208</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">420</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (14, &quot;5684341886080801486968994140625"), // * 17592186044416</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">421</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (14, &quot;28421709430404007434844970703125"), // * 35184372088832</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">422</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (14, &quot;142108547152020037174224853515625"), // * 70368744177664</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">423</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (15, &quot;710542735760100185871124267578125"), // * 140737488355328</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">424</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (15, &quot;3552713678800500929355621337890625"), // * 281474976710656</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">425</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (15, &quot;17763568394002504646778106689453125"), // * 562949953421312</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">426</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (16, &quot;88817841970012523233890533447265625"), // * 1125899906842624</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">427</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (16, &quot;444089209850062616169452667236328125"), // * 2251799813685248</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">428</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (16, &quot;2220446049250313080847263336181640625"), // * 4503599627370496</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">429</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (16, &quot;11102230246251565404236316680908203125"), // * 9007199254740992</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">430</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (17, &quot;55511151231257827021181583404541015625"), // * 18014398509481984</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">431</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (17, &quot;277555756156289135105907917022705078125"), // * 36028797018963968</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">432</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (17, &quot;1387778780781445675529539585113525390625"), // * 72057594037927936</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">433</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (18, &quot;6938893903907228377647697925567626953125"), // * 144115188075855872</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">434</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (18, &quot;34694469519536141888238489627838134765625"), // * 288230376151711744</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">435</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (18, &quot;173472347597680709441192448139190673828125"), // * 576460752303423488</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">436</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (19, &quot;867361737988403547205962240695953369140625"), // * 1152921504606846976</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">437</span>
+          <span class="line-count">0</span>
+          <span class="line-content">]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">438</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">439</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">440</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Lookup the cheat sheet to find the new digits num.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">441</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::new_digits(self : Decimal, s : Int) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">442</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let new_digits = left_shift_cheats[s].0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">443</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let cheat_num = left_shift_cheats[s].1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">444</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // check if the leading digits lexicographically less than cheats num.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">445</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut less = false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">446</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for i in 0..&lt;cheat_num.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">447</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if i &gt;= self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">448</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      less = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">449</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      break</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">450</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">451</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let d = cheat_num.unsafe_charcode_at(i) - &#39;0'</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">452</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if self.digits[i].to_int() != d {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">453</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      less = self.digits[i].to_int() &lt; d</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">454</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      break</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">455</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">456</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">457</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if less {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">458</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    new_digits - 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">459</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">460</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    new_digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">461</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">462</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">463</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">464</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">465</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Binary shift left by s bits.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">466</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::left_shift(self : Decimal, s : Int) -&gt; Unit {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">467</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let new_digits = self.new_digits(s)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">468</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // from right to left</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">469</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut read_index = self.digits_num</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">470</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut write_index = self.digits_num + new_digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">471</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">472</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // read a digit and output a shifted digit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">473</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut acc = 0L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">474</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  read_index -= 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">475</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while read_index &gt;= 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">476</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let d = self.digits[read_index].to_int64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">477</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc += d &lt;< s</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">478</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let quo = acc / 10L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">479</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let rem = (acc - quo * 10L).to_int()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">480</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    write_index -= 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">481</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if write_index &lt; self.digits.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">482</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.digits[write_index] = rem.to_byte()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">483</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else if rem != 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">484</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.truncated = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">485</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">486</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc = quo</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">487</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    read_index -= 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">488</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">489</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">490</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // output extra digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">491</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while acc &gt; 0L {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">492</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let quo = acc / 10L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">493</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let rem = (acc - 10L * quo).to_int()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">494</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    write_index -= 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">495</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if write_index &lt; self.digits.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">496</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.digits[write_index] = rem.to_byte()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">497</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else if rem != 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">498</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      self.truncated = true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">499</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">500</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    acc = quo</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">501</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">502</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">503</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // update and trim</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">504</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.digits_num += new_digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">505</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.digits_num &gt; self.digits.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">506</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.digits_num = self.digits.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">507</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">508</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.decimal_point += new_digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">509</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.trim()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">510</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">511</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">512</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">513</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Trim trailing zeros.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">514</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::trim(self : Decimal) -&gt; Unit {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">515</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  while self.digits_num &gt; 0 &amp;& self.digits[self.digits_num - 1] == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">516</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.digits_num -= 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">517</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">518</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.digits_num == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">519</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.decimal_point = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">520</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">521</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">522</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">523</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">524</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Show for Decimal with output(self, logger) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">525</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.digits_num == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">526</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    logger.write_char(&#39;0')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">527</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">528</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">529</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.decimal_point &lt;= 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">530</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // zeros filling between the decimal point and the digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">531</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    logger.write_string(&quot;0.")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">532</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for i in 0..&lt;-self.decimal_point {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">533</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      logger.write_char(&#39;0')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">534</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">535</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for i in 0..&lt;self.digits_num {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">536</span>
+          <span class="line-count">249</span>
+          <span class="line-content">      logger.write_string(self.digits[i].to_int().to_string())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">537</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">538</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else if self.decimal_point &lt; self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">539</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // decimal point in the middle of digits</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">540</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for i in 0..&lt;self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">541</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if i == self.decimal_point {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">542</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        logger.write_char(&#39;.')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">543</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">544</span>
+          <span class="line-count">38</span>
+          <span class="line-content">      logger.write_string(self.digits[i].to_int().to_string())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">545</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">546</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">547</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // zeros filling between the digits and the decimal point</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">548</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for i in 0..&lt;self.digits_num {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">549</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      logger.write_string(self.digits[i].to_int().to_string())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">550</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">551</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    for i in 0..&lt;(self.decimal_point - self.digits_num) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">552</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      logger.write_char(&#39;0')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">553</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">554</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">555</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">556</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">557</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">558</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn Decimal::to_string(self : Decimal) -&gt; String {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">559</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Show::to_string(self)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">560</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">561</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">562</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">563</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;new" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">564</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let hpd = Decimal::from_int64_priv(1L)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">565</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.digits.length(), content=&quot;800")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">566</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.digits_num, content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">567</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.decimal_point, content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">568</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.negative, content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">569</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.truncated, content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">570</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">571</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">572</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">573</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;from_int64" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">574</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let hpd = Decimal::from_int64_priv(123456789L)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">575</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.to_string(), content=&quot;123456789")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">576</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">577</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">578</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">579</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;parse_decimal" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">580</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let s = &quot;0.0000000000000000000000000000007888609052210118054117285652827862296732064351090230047702789306640625"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">581</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  assert_eq(parse_decimal_priv(s).to_string(), s)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">582</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  assert_eq(parse_decimal_priv(&quot;1.0e-10").to_string(), "0.0000000001")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">583</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">584</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">585</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">586</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;to_string" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">587</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let hpd = Decimal::from_int64_priv(123456789L)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">588</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hpd.decimal_point = 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">589</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.to_string(), content=&quot;1.23456789")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">590</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hpd.decimal_point = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">591</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.to_string(), content=&quot;0.123456789")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">592</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hpd.decimal_point = -1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">593</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.to_string(), content=&quot;0.0123456789")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">594</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hpd.decimal_point = 10</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">595</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(hpd.to_string(), content=&quot;1234567890")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">596</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">597</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">598</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">599</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;shift" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">600</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let tests : Array[_] = [</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">601</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (0L, 100, &quot;0"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">602</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (0L, -100, &quot;0"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">603</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (1L, 100, &quot;1267650600228229401496703205376"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">604</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">605</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      1L, -100, &quot;0.0000000000000000000000000000007888609052210118054117285652827862296732064351090230047702789306640625",</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">606</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    ),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">607</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (12345678L, 8, &quot;3160493568"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">608</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (12345678L, -8, &quot;48225.3046875"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">609</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (195312L, 9, &quot;99999744"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">610</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (1953125L, 9, &quot;1000000000"),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">611</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">612</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for i in 0..&lt;tests.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">613</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let t = tests[i]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">614</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let d = Decimal::from_int64_priv(t.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">615</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    d.shift_priv(t.1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">616</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    assert_eq(d.to_string(), t.2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">617</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">618</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">619</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">620</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">621</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;parse decimal with underscore" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">622</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(parse_decimal_priv(&quot;1e1_2"), content="1000000000000")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">623</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(parse_decimal_priv(&quot;1e12"), content="1000000000000")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">624</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(parse_decimal_priv(&quot;1_2_3"), content="123")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">625</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">626</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">627</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">628</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;parse decimal error" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">629</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;1e"), content="Err(invalid syntax)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">630</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;1e+"), content="Err(invalid syntax)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">631</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;1e_"), content="Err(invalid syntax)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">632</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;1-23"), content="Err(invalid syntax)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">633</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;1.2.3"), content="Err(invalid syntax)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">634</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">635</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">636</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">637</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;parse decimal with large numbers" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">638</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let s = String::make(100, &#39;9')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">639</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(parse_decimal_priv(s), content=s)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">640</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">641</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">642</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">643</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;should_round_up when truncated and half-way" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">644</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Create a decimal from &quot;12.50"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">645</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let decimal = parse_decimal_priv(&quot;12.50")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">646</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Convert to double</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">647</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(decimal.to_double_priv(), content=&quot;12.5")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">648</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">649</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">650</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">651</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;parse_decimal with large numbers and truncation" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">652</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Construct a very large number to trigger truncation</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">653</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let s = String::make(1000, &#39;9')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">654</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(parse_decimal_priv(s), content=String::make(800, &#39;9'))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">655</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">656</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">657</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">658</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;rounded_integer overflow when decimal_point &gt; 20" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">659</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // This test should trigger the uncovered line 252 in rounded_integer</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">660</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // We need to create a decimal that will have decimal_point &gt; 20 after shifting</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">661</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // but not trigger the early overflow check in to_double_priv</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">662</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">663</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Create a decimal manually to bypass the early overflow checks</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">664</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let decimal = Decimal::new_priv()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">665</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  decimal.negative = false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">666</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  decimal.decimal_point = 25 // This is &gt; 20 but &lt; 310</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">667</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  decimal.digits_num = 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">668</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  decimal.digits[0] = (1 : Int).to_byte()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">669</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  decimal.truncated = false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">670</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">671</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // Call rounded_integer directly to trigger the uncovered line</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">672</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let result = decimal.rounded_integer()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">673</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(result, content=&quot;-1") // Should be Int64::max_value</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">674</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">675</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">676</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">677</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;corner cases" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">678</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;.123"), content="Ok(0.123)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">679</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;."), content="Err(invalid syntax)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">680</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(try? parse_decimal_priv(&quot;-"), content="Err(invalid syntax)")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">681</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">682</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">683</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">684</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;parse_double mantissa normalization boundary" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">685</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(parse_double(&quot;1.9999999999999999"), content="2")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">686</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(parse_double(&quot;9007199254740991.5"), content="9007199254740992")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">687</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">688</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

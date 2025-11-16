@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>math/exp.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>math/exp.mbt</h1>
+        <h2>81.48% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// origin: FreeBSD /usr/src/lib/msun/src/s_expm1.c</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// ====================================================</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Developed at SunSoft, a Sun Microsystems, Inc. business.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Permission to use, copy, modify, and distribute this</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// software is freely granted, provided that this notice</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// is preserved.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// ====================================================</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn top12(x : Float) -&gt; UInt {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  x.reinterpret_as_uint() &gt;> 20</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn __math_xflowf(sign : UInt, y : Float) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  return (if sign != 0 { -y } else { y }) * y</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn __math_oflowf(sign : UInt) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  return __math_xflowf(sign, 0x1.0p97)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn __math_uflowf(sign : UInt) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  return __math_xflowf(sign, 0x1.0p-95)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">let exp2f_table_bits = 5</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">priv struct Exp2fData {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  tab : FixedArray[UInt64]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  shift : Double</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  invln2_scaled : Double</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  poly_scaled : FixedArray[Double]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">let expf_n : UInt64 = (1 &lt;< exp2f_table_bits).to_uint64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">let exp2f_data_n : Double = (1 &lt;< exp2f_table_bits).to_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">let exp2f_data : Exp2fData = {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  tab: [</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3ff0000000000000, 0x3fefd9b0d3158574, 0x3fefb5586cf9890f, 0x3fef9301d0125b51,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3fef72b83c7d517b, 0x3fef54873168b9aa, 0x3fef387a6e756238, 0x3fef1e9df51fdee1,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3fef06fe0a31b715, 0x3feef1a7373aa9cb, 0x3feedea64c123422, 0x3feece086061892d,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3feebfdad5362a27, 0x3feeb42b569d4f82, 0x3feeab07dd485429, 0x3feea47eb03a5585,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3feea09e667f3bcd, 0x3fee9f75e8ec5f74, 0x3feea11473eb0187, 0x3feea589994cce13,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3feeace5422aa0db, 0x3feeb737b0cdc5e5, 0x3feec49182a3f090, 0x3feed503b23e255d,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3feee89f995ad3ad, 0x3feeff76f2fb5e47, 0x3fef199bdd85529c, 0x3fef3720dcef9069,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x3fef5818dcfba487, 0x3fef7c97337b9b5f, 0x3fefa4afa2a490da, 0x3fefd0765b6e4540,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  shift: 0x1.8p+52,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  invln2_scaled: 0x1.71547652b82fep+0 * exp2f_data_n,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  poly_scaled: [</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x1.c6af84b912394p-5 / exp2f_data_n / exp2f_data_n / exp2f_data_n,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x1.ebfce50fac4f3p-3 / exp2f_data_n / exp2f_data_n,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    0x1.62e42ff0c52d6p-1 / exp2f_data_n,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  ],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculates the exponential function e^x for a given floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;x` : A floating-point number for which to calculate e^x.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the value of e raised to the power of x (e^x).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expf(0), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expf(1), content=&quot;2.7182817459106445")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expf(@float.neg_infinity), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn expf(x : Float) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let xd = x.to_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let abstop = top12(x) &amp; 0x7ff</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if abstop &gt;= top12(88.0) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if x.reinterpret_as_uint() == @float.neg_infinity.reinterpret_as_uint() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return 0.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if abstop &gt;= top12(@float.infinity) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return x + x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if x &gt; 0x1.62e42ep6 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return __math_oflowf(0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if x &lt; -0x1.9fe368p6 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return __math_uflowf(0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let z = exp2f_data.invln2_scaled * xd</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let kd = z + exp2f_data.shift</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let ki = kd.reinterpret_as_uint64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let kd = kd - exp2f_data.shift</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let r = z - kd</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let t = exp2f_data.tab[(ki % expf_n).to_int()]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let t = t + (ki &lt;< (52 - exp2f_table_bits))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let s = t.reinterpret_as_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let z = exp2f_data.poly_scaled[0] * r + exp2f_data.poly_scaled[1]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">127</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let r2 = r * r</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">128</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let y = exp2f_data.poly_scaled[2] * r + 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">129</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let y = z * r2 + y</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">130</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let y = y * s</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">131</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Float::from_double(y)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">132</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">133</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">134</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">135</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculates exp(x) - 1 accurately even when x is close to zero.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">136</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">137</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">138</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">139</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;x` : The exponent.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">140</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">141</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns e raised to the power of &#96;x`, minus 1.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">142</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">143</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Special Cases:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">144</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">145</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Returns NaN if &#96;x` is NaN.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">146</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Returns -1 if &#96;x` is negative infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">147</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Returns &#96;Infinity` if `x` is positive infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">148</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">149</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">150</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">151</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">152</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expm1f(0), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">153</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expm1f(1), content=&quot;1.7182817459106445")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">154</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expm1f(-1), content=&quot;-0.6321205496788025")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">155</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expm1f(@float.not_a_number), content=&quot;NaN")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">156</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expm1f(@float.infinity), content=&quot;Infinity")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">157</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(@math.expm1f(@float.neg_infinity), content=&quot;-1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">158</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">159</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn expm1f(x : Float) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">160</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let float_ln2_hi : Float = 6.9314575195e-01 // 0x3f317200</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">161</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let float_ln2_lo : Float = 1.4286067653e-06 // 0x35bfbe8e</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">162</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let inv_ln2 : Float = 1.4426950216e+00 // 0x3fb8aa3b</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">163</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut x = x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">164</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let q1 : Float = -3.3333212137e-2 // -0x888868.0p-28</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">165</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let q2 : Float = 1.5807170421e-3 //  0xcf3010.0p-33</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">166</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut hx = x.reinterpret_as_uint()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">167</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let sign = hx &gt;> 31 != 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">168</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hx = hx &amp; 0x7fffffff</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">169</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">170</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // filter out huge and non-finite argument</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">171</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if hx &gt;= 0x4195b844 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">172</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // if |x|&gt;=27*ln2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">173</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if hx &gt; 0x7f800000 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">174</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      // NaN</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">175</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">176</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">177</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if sign {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">178</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return -1.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">179</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">180</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if hx &gt; 0x42b17217 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">181</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      x *= (0x1.0p127 : Float)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">182</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">183</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">184</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">185</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut k : Int = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">186</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut hi : Float = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">187</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut lo : Float = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">188</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut c : Float = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">189</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // argument reduction</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">190</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if hx &gt; 0x3eb17218 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">191</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // if  |x| &gt; 0.5 ln2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">192</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if hx &lt; 0x3F851592 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">193</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      // and |x| &lt; 1.5 ln2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">194</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if !sign {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">195</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        hi = x - float_ln2_hi</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">196</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        lo = float_ln2_lo</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">197</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        k = 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">198</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">199</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        hi = x + float_ln2_hi</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">200</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        lo = -float_ln2_lo</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">201</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        k = -1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">202</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">203</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">204</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      k = (inv_ln2 * x + (if sign { -0.5 } else { 0.5 })).to_int()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">205</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      hi = x - Float::from_int(k) * float_ln2_hi // t*ln2_hi is exact here</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">206</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      lo = Float::from_int(k) * float_ln2_lo</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">207</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">208</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    x = hi - lo</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">209</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    c = hi - x - lo</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">210</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else if hx &lt; 0x33000000 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">211</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // when |x|&lt;2**-25, return x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">212</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    //if hx &lt; 0x00800000 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">213</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    //    force_eval(x * x);</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">214</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    //}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">215</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">216</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">217</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    k = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">218</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">219</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">220</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // x is now in primary range</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">221</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let hfx = (0.5 : Float) * x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">222</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let hxs = x * hfx</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">223</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let r1 = (1.0 : Float) + hxs * (q1 + hxs * q2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">224</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let t = (3.0 : Float) - r1 * hfx</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">225</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut e = hxs * ((r1 - t) / ((6.0 : Float) - x * t))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">226</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if k == 0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">227</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // c is 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">228</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return x - (x * e - hxs)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">229</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">230</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  e = x * (e - c) - c</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">231</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  e -= hxs</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">232</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  // exp(x) ~ 2^k (x_reduced - e + 1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">233</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if k == -1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">234</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return (0.5 : Float) * (x - e) - 0.5</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">235</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">236</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if k == 1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">237</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if x &lt; -0.25 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">238</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      return -(2.0 : Float) * (e - (x + 0.5))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">239</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">240</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return (1.0 : Float) + (2.0 : Float) * (x - e)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">241</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">242</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let twopk = Float::reinterpret_from_int((0x7f + k) &lt;< 23) // 2^k</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">243</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if !(k is (0..=56)) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">244</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // suffice to return exp(x)-1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">245</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let mut y = x - e + 1.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">246</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if k == 128 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">247</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      y = y * 2.0 * (0x1.0p127 : Float)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">248</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">249</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      y = y * twopk</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">250</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">251</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return y - 1.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">252</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">253</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let uf = Float::reinterpret_from_int((0x7f - k) &lt;< 23) // 2^-k</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">254</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if k &lt; 23 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">255</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (x - e + ((1.0 : Float) - uf)) * twopk</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">256</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">257</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (x - (e + uf) + 1.0) * twopk</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">258</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">259</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">260</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

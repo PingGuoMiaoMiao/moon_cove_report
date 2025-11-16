@@ -1,0 +1,3520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>bytes/view.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>bytes/view.mbt</h1>
+        <h2>96.87% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// A &#96;BytesView` represents a view into a section of a `Bytes` without copying the data.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bs = b&quot;\x00\x01\x02\x03\x04\x05"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bv = bs[1:4]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bv.length(), content=&quot;3")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(bv[0], b&#39;\x01')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(bv[1], b&#39;\x02')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(bv[2], b&#39;\x03')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#builtin.valtype</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(&quot;Use &#96;BytesView` instead", skip_current_package=false)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub type View = BytesView</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn BytesView::bytes(self : BytesView) -&gt; Bytes = &quot;%bytesview.bytes"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn BytesView::start(self : BytesView) -&gt; Int = &quot;%bytesview.start"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn BytesView::make(b : Bytes, start : Int, len : Int) -&gt; BytesView = &quot;%bytesview.make"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the number of bytes in the view.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;bytes_view` : The view of a byte sequence.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an integer representing the length of the view.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x00\x01\x02\x03\x04"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let view = bytes[2:4]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(view.length(), content=&quot;2")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::length(self : BytesView) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.len()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn BytesView::len(self : BytesView) -&gt; Int = &quot;%bytesview.len"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Retrieves a byte from the view at the specified index.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The bytes view to retrieve the byte from.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;index` : The position in the view from which to retrieve the byte.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the byte at the specified index if the index is valid.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x01\x02\x03\x04\x05"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let view = bytes[1:4] // view contains [0x02, 0x03, 0x04]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(view[1], content=&quot;b&#39;\\x03'")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#alias(&quot;_[_]")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::at(self : BytesView, index : Int) -&gt; Byte {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard index &gt;= 0 &amp;& index &lt; self.length() else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    abort(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      &quot;index out of bounds: the len is from 0 to \{self.length()} but the index is \{index}",</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    )</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.bytes()[self.start() + index]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Retrieves a byte from the view at the specified index.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The bytes view to retrieve the byte from.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;index` : The position in the view from which to retrieve the byte.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the byte at the specified index, or None if the index is out of bounds.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x01\x02\x03\x04\x05"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let view = bytes[1:4] </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let result = view.get(1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(result, content=&quot;Some(b&#39;\\x03')")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x01\x02\x03\x04\x05"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let view = bytes[1:4] </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let result = view.get(5)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(result, content=&quot;None")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::get(self : BytesView, index : Int) -&gt; Byte? {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard index &gt;= 0 &amp;& index &lt; self.length() else { None }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Some(self.bytes().unsafe_get(self.start() + index))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Retrieves a byte at the specified index from a bytes view without performing</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// bounds checking.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The bytes view to retrieve the byte from.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;index` : The position in the view from which to retrieve the byte. The</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// index is relative to the start of the view, not the underlying bytes.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">127</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">128</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a single byte from the specified position in the view.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">129</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">130</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Throws a panic if the index is out of bounds (less than 0 or greater than or</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">131</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// equal to the length of the view).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">132</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">133</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">134</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">135</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">136</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x01\x02\x03\x04\x05"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">137</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let view = bytes[2:4] // view contains [0x03, 0x04]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">138</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(view.unsafe_get(0), content=&quot;b&#39;\\x03'")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">139</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">140</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">141</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#internal(unsafe, &quot;Panic if index is out of bounds")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">142</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#doc(hidden)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">143</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::unsafe_get(self : BytesView, index : Int) -&gt; Byte {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">144</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.bytes()[self.start() + index]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">145</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">146</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">147</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">148</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Creates a new &#96;View` from the given `Bytes`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">149</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">150</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">151</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">152</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">153</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bs = b&quot;\x00\x01\x02\x03\x04\x05"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">154</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bv = bs[1:4]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">155</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bv.length(), content=&quot;3")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">156</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(bv[0], b&#39;\x01')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">157</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(bv[1], b&#39;\x02')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">158</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(bv[2], b&#39;\x03')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">159</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">160</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#alias(&quot;_[_:_]")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">161</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Bytes::sub(self : Bytes, start? : Int = 0, end? : Int) -&gt; BytesView {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">162</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">163</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let end = match end {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">164</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; len</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">165</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(end) =&gt; if end &lt; 0 { len + end } else { end }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">166</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">167</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let start = if start &lt; 0 { len + start } else { start }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">168</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard start &gt;= 0 &amp;& start &lt;= end && end <= len else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">169</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    abort(&quot;Invalid index for View")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">170</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">171</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  BytesView::make(self, start, end - start)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">172</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">173</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">174</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">175</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Creates a new &#96;View` from the given `View`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">176</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">177</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">178</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">179</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">180</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bv = b&quot;\x00\x01\x02\x03\x04\x05"[:]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">181</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bv2 = bv[1:4]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">182</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bv2.length(), content=&quot;3")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">183</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   assert_eq(bv2[1], b&#39;\x02')</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">184</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">185</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#alias(&quot;_[_:_]")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">186</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::sub(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">187</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : BytesView,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">188</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  start? : Int = 0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">189</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end? : Int,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">190</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; BytesView {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">191</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">192</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let end = match end {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">193</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; len</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">194</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(end) =&gt; if end &lt; 0 { len + end } else { end }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">195</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">196</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let start = if start &lt; 0 { len + start } else { start }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">197</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard start &gt;= 0 &amp;& start &lt;= end && end <= len else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">198</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    abort(&quot;Invalid index for View")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">199</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">200</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  BytesView::make(self.bytes(), self.start() + start, end - start)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">201</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">202</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">203</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">204</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator over the &#96;View`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">205</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">206</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">207</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">208</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">209</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bv = b&quot;\x00\x01\x02\x03\x04\x05"[:]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">210</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let mut sum = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">211</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   bv.iter().each((x) =&gt; { sum = sum + x.to_int() })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">212</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(sum, content=&quot;15")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">213</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">214</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::iter(self : BytesView) -&gt; Iter[Byte] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">215</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iter::new(yield_ =&gt; for i in 0..&lt;self.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">216</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    guard yield_(self[i]) is IterContinue else { break IterEnd }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">217</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">218</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">219</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">220</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">221</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">222</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">223</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Creates an iterator that yields tuples of index and byte,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">224</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// indices start from 0.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">225</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">226</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">227</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">228</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">229</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bv = b&quot;\x00\x01\x02\x03\x04\x05"[:]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">230</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let mut sum = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">231</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   bv.iter2().each((i, x) =&gt; { sum = sum + i + x.to_int() })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">232</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(sum, content=&quot;30")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">233</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">234</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::iter2(self : BytesView) -&gt; Iter2[Int, Byte] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">235</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iter2::new(yield_ =&gt; for i in 0..&lt;self.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">236</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if yield_(i, self[i]) is IterEnd {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">237</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      break IterEnd</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">238</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">239</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">240</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">241</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">242</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">243</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">244</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">245</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator over the &#96;View`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">246</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">247</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Example</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">248</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">249</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``mbt</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">250</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bv = b&quot;\x00\x01\x02\x03\x04\x05"[:]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">251</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let mut sum = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">252</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   bv.iterator().each((x) =&gt; { sum = sum + x.to_int() })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">253</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(sum, content=&quot;15")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">254</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">255</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::iterator(self : BytesView) -&gt; Iterator[Byte] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">256</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut i = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">257</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">258</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iterator::new(fn() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">259</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    guard i &lt; len else { None }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">260</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let result = self.unsafe_get(i)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">261</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    i += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">262</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(result)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">263</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">264</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">265</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">266</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">267</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator over the &#96;View` with index.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">268</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">269</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">270</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">271</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">272</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let buf = StringBuilder::new(size_hint=5)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">273</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let keys = []</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">274</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let it = b&quot;abcde"[:].iterator2()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">275</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   while it.next() is Some((i, x)) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">276</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///     buf.write_string(x.to_string())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">277</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///     keys.push( i )</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">278</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">279</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(buf, content=&quot;b&#39;\\x61'b'\\x62'b'\\x63'b'\\x64'b'\\x65'")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">280</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(keys, content=&quot;[0, 1, 2, 3, 4]")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">281</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">282</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::iterator2(self : BytesView) -&gt; Iterator2[Int, Byte] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">283</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut i = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">284</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let len = self.length()</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">285</span>
+          <span class="line-count">18</span>
+          <span class="line-content">  Iterator2::new(fn() {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">286</span>
+          <span class="line-count">18</span>
+          <span class="line-content">    guard i &lt; len else { None }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">287</span>
+          <span class="line-count">18</span>
+          <span class="line-content">    let result = (i, self.unsafe_get(i))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">288</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    i += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">289</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(result)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">290</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">291</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">292</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">293</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">294</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a 4-byte sequence to an unsigned 32-bit integer using big-endian</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">295</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// byte order. The first byte is treated as the most significant byte, and the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">296</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// last byte as the least significant byte.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">297</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">298</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">299</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">300</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : A byte view containing exactly 4 bytes to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">301</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">302</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an unsigned 32-bit integer representing the byte sequence.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">303</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">304</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">305</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">306</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">307</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x12\x34\x56\x78"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">308</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   guard bytes is [u32be(x),..]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">309</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x, content=&quot;305419896") // 0x12345678</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">310</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">311</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(skip_current_package=false, &quot;Use bits pattern directly")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">312</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_uint_be(self : BytesView) -&gt; UInt {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">313</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[0].to_uint() &lt;< 24) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">314</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[1].to_uint() &lt;< 16) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">315</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[2].to_uint() &lt;< 8) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">316</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self[3].to_uint()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">317</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">318</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">319</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">320</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a sequence of 4 bytes into an unsigned 32-bit integer using</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">321</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// little-endian byte order. Each byte in the view contributes 8 bits to the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">322</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// final integer, with the least significant byte at index 0.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">323</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">324</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">325</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">326</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;view` : A `View` containing exactly 4 bytes to be interpreted as a</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">327</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// little-endian unsigned integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">328</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">329</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an unsigned 32-bit integer (&#96;UInt`) formed by interpreting the bytes</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">330</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// in little-endian order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">331</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">332</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Throws a panic if the view does not contain exactly 4 bytes.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">333</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">334</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">335</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">336</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">337</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// let bytes = b&quot;\x01\x02\x03\x04"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">338</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// guard bytes is [u32le(x),..]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">339</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(x, content=&quot;67305985") // 0x04030201</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">340</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">341</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(skip_current_package=false, &quot;Use bits pattern directly")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">342</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_uint_le(self : BytesView) -&gt; UInt {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">343</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self[0].to_uint() +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">344</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[1].to_uint() &lt;< 8) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">345</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[2].to_uint() &lt;< 16) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">346</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[3].to_uint() &lt;< 24)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">347</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">348</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">349</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">350</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a sequence of 8 bytes into a 64-bit unsigned integer using</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">351</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// big-endian byte order. The most significant byte is at index 0, and the least</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">352</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// significant byte is at index 7.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">353</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">354</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">355</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">356</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;bytes` : A view into a byte sequence that must be at least 8 bytes long.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">357</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// The bytes are interpreted in big-endian order, where the first byte is the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">358</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// most significant byte.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">359</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">360</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 64-bit unsigned integer constructed by concatenating the bytes in</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">361</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// big-endian order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">362</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">363</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Throws a runtime error if the byte sequence view is less than 8 bytes long or</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">364</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// if attempting to access an index beyond the view&#39;s bounds.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">365</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">366</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">367</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">368</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">369</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x01\x23\x45\x67\x89\xAB\xCD\xEF"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">370</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   guard bytes is [u64be(x),..]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">371</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x, content=&quot;81985529216486895")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">372</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">373</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(skip_current_package=false, &quot;Use bits pattern directly")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">374</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_uint64_be(self : BytesView) -&gt; UInt64 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">375</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[0].to_uint().to_uint64() &lt;< 56) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">376</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[1].to_uint().to_uint64() &lt;< 48) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">377</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[2].to_uint().to_uint64() &lt;< 40) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">378</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[3].to_uint().to_uint64() &lt;< 32) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">379</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[4].to_uint().to_uint64() &lt;< 24) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">380</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[5].to_uint().to_uint64() &lt;< 16) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">381</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[6].to_uint().to_uint64() &lt;< 8) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">382</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self[7].to_uint().to_uint64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">383</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">384</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">385</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">386</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts an 8-byte sequence to an unsigned 64-bit integer using little-endian</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">387</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// byte order. Each byte in the view is treated as an 8-bit unsigned integer and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">388</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// combined to form the final 64-bit value, with the least significant byte</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">389</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// first.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">390</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">391</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">392</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">393</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;bytes_view` : A view into a byte sequence that must be exactly 8 bytes</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">394</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// long. Each byte represents one byte of the resulting 64-bit integer, with the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">395</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// first byte being the least significant.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">396</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">397</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an unsigned 64-bit integer assembled from the bytes in little-endian</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">398</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">399</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">400</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Throws a panic if the View is less than 8 bytes long or if trying to</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">401</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// access a byte beyond the view&#39;s bounds.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">402</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">403</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">404</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">405</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">406</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x01\x02\x03\x04\x05\x06\x07\x08"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">407</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   guard bytes is [u64le(x),..]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">408</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x, content=&quot;578437695752307201")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">409</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">410</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(skip_current_package=false, &quot;Use bits pattern directly")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">411</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_uint64_le(self : BytesView) -&gt; UInt64 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">412</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self[0].to_uint().to_uint64() +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">413</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[1].to_uint().to_uint64() &lt;< 8) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">414</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[2].to_uint().to_uint64() &lt;< 16) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">415</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[3].to_uint().to_uint64() &lt;< 24) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">416</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[4].to_uint().to_uint64() &lt;< 32) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">417</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[5].to_uint().to_uint64() &lt;< 40) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">418</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[6].to_uint().to_uint64() &lt;< 48) +</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">419</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  (self[7].to_uint().to_uint64() &lt;< 56)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">420</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">421</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">422</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">423</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a 4-byte view of bytes to a 32-bit signed integer by interpreting</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">424</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the bytes in big-endian order (most significant byte first). Interprets the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">425</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// resulting unsigned integer as a signed integer using two&#39;s complement</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">426</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// representation.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">427</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">428</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">429</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">430</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;View` : A view into a byte sequence that must be exactly 4 bytes</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">431</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// long. The bytes are interpreted in big-endian order, where the first byte is</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">432</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the most significant byte and the last byte is the least significant byte.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">433</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">434</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit signed integer constructed from the bytes in big-endian</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">435</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">436</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">437</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">438</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">439</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">440</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x80\x00\x00\x00"[:] // Represents -2147483648 in two&#39;s complement</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">441</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes.to_int_be(), content=&quot;-2147483648")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">442</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">443</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_int_be(self : BytesView) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">444</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_uint_be().reinterpret_as_int()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">445</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">446</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">447</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">448</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts 4 bytes from a byte sequence into a 32-bit signed integer using</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">449</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// little-endian byte order. The bytes are interpreted as follows: the least</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">450</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// significant byte is at the lowest address (first position), and the most</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">451</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// significant byte is at the highest address (last position).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">452</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">453</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">454</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">455</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;bytes_view` : A view into a byte sequence that must be exactly 4 bytes</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">456</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// long. The bytes are interpreted as a little-endian representation of a 32-bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">457</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">458</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">459</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit signed integer (&#96;Int`) constructed from the 4 bytes in</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">460</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// little-endian order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">461</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">462</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">463</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">464</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">465</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x78\x56\x34\x12"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">466</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let view = bytes[:]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">467</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(view.to_int_le(), content=&quot;305419896") // 0x12345678 in decimal</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">468</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">469</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_int_le(self : BytesView) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">470</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_uint_le().reinterpret_as_int()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">471</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">472</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">473</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">474</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Interprets an 8-byte view as a signed 64-bit integer in big-endian byte</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">475</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// order. The highest byte (index 0) is treated as the most significant byte.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">476</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">477</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">478</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">479</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;bytes_view` : A view containing exactly 8 bytes to be interpreted as a</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">480</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// big-endian signed 64-bit integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">481</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">482</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 64-bit signed integer (&#96;Int64`) value constructed by interpreting</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">483</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the bytes in big-endian order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">484</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">485</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">486</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">487</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">488</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x80\x00\x00\x00\x00\x00\x00\x00"[:] // Most negative 64-bit integer</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">489</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes.to_int64_be(), content=&quot;-9223372036854775808")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">490</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">491</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_int64_be(self : BytesView) -&gt; Int64 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">492</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_uint64_be().reinterpret_as_int64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">493</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">494</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">495</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">496</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a sequence of 8 bytes into a signed 64-bit integer using</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">497</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// little-endian byte order. In little-endian order, the least significant byte</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">498</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// is stored at the lowest address (first byte).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">499</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">500</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">501</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">502</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;bytes_view` : A view into a sequence of exactly 8 bytes. The first byte</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">503</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// represents the least significant byte of the resulting integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">504</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">505</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 64-bit signed integer (&#96;Int64`) constructed from the bytes in</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">506</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// little-endian order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">507</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">508</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">509</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">510</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">511</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x01\x02\x03\x04\x05\x06\x07\x08"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">512</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let view = bytes[:]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">513</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(view.to_int64_le(), content=&quot;578437695752307201")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">514</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">515</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_int64_le(self : BytesView) -&gt; Int64 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">516</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_uint64_le().reinterpret_as_int64()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">517</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">518</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">519</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">520</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts the bytes in a byte view to a double-precision floating-point number</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">521</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// using big-endian byte order. The byte view must contain exactly 8 bytes,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">522</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// which represent the IEEE 754 double-precision format.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">523</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">524</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">525</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">526</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;byte_view` : The byte view containing exactly 8 bytes to be interpreted as</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">527</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// a double-precision floating-point number in big-endian order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">528</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">529</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a double-precision floating-point number reconstructed from the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">530</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// bytes.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">531</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">532</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">533</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">534</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">535</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   // Bytes representing 1.0 in IEEE 754 double-precision format (big-endian)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">536</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x3F\xF0\x00\x00\x00\x00\x00\x00"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">537</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   guard bytes is [u64be(bits),..]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">538</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bits.reinterpret_as_double(), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">539</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">540</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(skip_current_package=false, &quot;Use bits pattern directly")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">541</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_double_be(self : BytesView) -&gt; Double {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">542</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_uint64_be().reinterpret_as_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">543</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">544</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">545</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">546</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts the bytes in the view to a double-precision floating-point number</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">547</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// using little-endian byte order. Interprets the first 8 bytes as a IEEE 754</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">548</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// double-precision binary floating-point format (binary64) value.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">549</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">550</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">551</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">552</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;bytes` : The byte view to be converted. Must contain at least 8 bytes.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">553</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">554</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a &#96;Double` value representing the bytes interpreted in little-endian</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">555</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">556</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">557</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">558</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">559</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">560</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;\x00\x00\x00\x00\x00\x00\xF0\x3F" // represents 1.0 in little-endian</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">561</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   guard bytes is [u64le(bits),..]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">562</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bits.reinterpret_as_double(), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">563</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">564</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(skip_current_package=false, &quot;Use bits pattern directly")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">565</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_double_le(self : BytesView) -&gt; Double {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">566</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.to_uint64_le().reinterpret_as_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">567</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">568</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">569</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">570</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Show for BytesView with output(self, logger) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">571</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  logger.write_string(&quot;b\"")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">572</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for byte in self {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">573</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if byte is (&#39; '..='~') &amp;& byte != '&quot;' && byte != '\\' {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">574</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      logger.write_char(byte.to_char())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">575</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">576</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      logger..write_string(&quot;\\x")..write_string(byte.to_hex())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">577</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">578</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">579</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  logger.write_string(&quot;\"")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">580</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">581</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">582</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">583</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Show for Bytes with output(self, logger) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">584</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  BytesView::output(self[:], logger)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">585</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">586</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">587</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">588</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Compares two views for equality. Returns true only if both views</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">589</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// have the same length and contain identical bytes in the same order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">590</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">591</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">592</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">593</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first view to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">594</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second view to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">595</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">596</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns &#96;true` if the byte sequences are equal, `false` otherwise.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">597</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">598</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">599</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">600</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;abcabc"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">601</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[0:3] == bytes[3:6], content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">602</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[0:3] == bytes[2:5], content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">603</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[0:4] == bytes[3:6], content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">604</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">605</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Eq for BytesView with equal(self, other) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">606</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard self.length() == other.length() else { return false }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">607</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for i in 0..&lt;self.length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">608</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    guard self.unsafe_get(i) == other.unsafe_get(i) else { return false }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">609</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">610</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">611</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">612</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">613</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">614</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Compares two views based on shortlex order. First compares the lengths of</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">615</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the views, then compares bytes pairwise until a difference is found or</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">616</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// all bytes have been compared.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">617</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">618</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">619</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">620</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first view to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">621</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second byte sequence to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">622</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">623</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an integer indicating the relative order:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">624</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">625</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * A negative value if &#96;self` is less than `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">626</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Zero if &#96;self` equals `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">627</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * A positive value if &#96;self` is greater than `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">628</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">629</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">630</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">631</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">632</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = b&quot;abcabc"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">633</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[0:3].compare(bytes[3:6]), content=&quot;0")  // abc = abc</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">634</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[0:3].compare(bytes[2:5]), content=&quot;-1") // abc &lt; cab</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">635</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[1:4].compare(bytes[3:6]), content=&quot;1")  // bca &gt; abc</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">636</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[0:3].compare(bytes[0:4]), content=&quot;-1") // abc &lt; abca</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">637</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes[1:5].compare(bytes[2:5]), content=&quot;1")  // bcab &gt; cab</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">638</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">639</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for BytesView with compare(self, other) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">640</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let self_len = self.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">641</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let other_len = other.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">642</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let cmp = self_len.compare(other_len)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">643</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  guard cmp == 0 else { return cmp }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">644</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for i in 0..&lt;self_len {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">645</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let b1 = self.unsafe_get(i)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">646</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let b2 = other.unsafe_get(i)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">647</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let cmp = b1.compare(b2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">648</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    guard cmp == 0 else { return cmp }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">649</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">650</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">651</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">652</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">653</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">654</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Retrieves the underlying &#96;Bytes` from a `View`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">655</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::data(self : BytesView) -&gt; Bytes {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">656</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.bytes()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">657</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">658</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">659</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">660</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Retrieves the start index of the view.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">661</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::start_offset(self : BytesView) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">662</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.start()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">663</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">664</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">665</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">666</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn BytesView::to_bytes(self : BytesView) -&gt; Bytes {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">667</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.length() == self.bytes().length() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">668</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    // If the view covers the entire bytes, return the original bytes to avoid copying</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">669</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return self.bytes()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">670</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">671</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let bytes = FixedArray::make(self.length(), (0 : Byte))</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">672</span>
+          <span class="line-count">451</span>
+          <span class="line-content">  bytes.blit_from_bytes(0, self.bytes(), self.start_offset(), self.length())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">673</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  unsafe_to_bytes(bytes)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">674</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">675</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">676</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">677</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl ToJson for BytesView with to_json(self) -&gt; Json {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">678</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let sb = StringBuilder::new()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">679</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  for byte in self {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">680</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    if byte is (&#39; '..='~') &amp;& byte != '&quot;' && byte != '\\' {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">681</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      sb.write_char(byte.to_char())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">682</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">683</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      sb..write_string(&quot;\\x")..write_string(byte.to_hex())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">684</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">685</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">686</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Json::string(sb.to_string())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">687</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">688</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">689</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">690</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a &#96;Bytes` value to a JSON representation.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">691</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// The representation is picked for easier debugging.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">692</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Printable ASCII characters (from space to tilde, excluding &#39;&quot;' and '\') are output as-is.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">693</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// All other bytes are represented as \xHH, where HH is the two-digit hexadecimal value of the byte.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">694</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl ToJson for Bytes with to_json(self : Bytes) -&gt; Json {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">695</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  BytesView::to_json(self[:])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">696</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">697</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

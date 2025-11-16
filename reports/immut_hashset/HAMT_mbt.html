@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>immut/hashset/HAMT.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>immut/hashset/HAMT.mbt</h1>
+        <h2>94.85% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// An implementation of HAMT (Hash Array Mapped Trie) in MoonBit.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Hash-Array-Mapped-Trie (HAMT) is a persistent hash-table data structure.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// It is a trie over the hash of keys (i.e. strings of binary digits)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Every level in a HAMT can have up to 32 branches (5 digits),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// so HAMT has a tree height of at most 7,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// and is more efficient compared to most other tree data structures.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// HAMT uses bitmap-based sparse array to avoid space waste</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Some references:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// - &lt;https://handwiki.org/wiki/Hash%20array%20mapped%20trie&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// - &lt;https://lampwww.epfl.ch/papers/idealhashtrees.pdf&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#as_free_fn</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A] HashSet::new() -&gt; HashSet[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Lookup a value from the hash set</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A : Eq + Hash] HashSet::contains(self : HashSet[A], key : A) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.0 is Some(node) &amp;& node.contains(key, @path.of(key))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn[A : Eq] Node::contains(self : Node[A], key : A, path : Path) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  loop (self, path) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Leaf(key1, bucket), _) =&gt; key == key1 || bucket.contains(key)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Flat(key1, path1), path) =&gt; path == path1 &amp;& key == key1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Branch(children), path) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let idx = path.idx()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if children.get(idx) is Some(child) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        continue (child, path.next())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// require: key1 != key2, path1 and path2 has the same length</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn[A] join_2(key1 : A, path1 : Path, key2 : A, path2 : Path) -&gt; Node[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let idx1 = path1.idx()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let idx2 = path2.idx()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if idx1 == idx2 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let node = if path1.is_last() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Leaf(key2, @list.singleton(key1))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      join_2(key1, path1.next(), key2, path2.next())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Branch(@sparse_array.singleton(idx1, node))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let (node1, node2) = if path1.is_last() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Leaf(key1, @list.empty()), Leaf(key2, @list.empty()))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Flat(key1, path1.next()), Flat(key2, path2.next()))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Branch(@sparse_array.doubleton(idx1, node1, idx2, node2))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn[A : Eq] Node::add_with_path(self : Node[A], key : A, path : Path) -&gt; Node[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match self {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Leaf(key1, bucket) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if key == key1 || bucket.contains(key) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Leaf(key, bucket.add(key1))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Flat(key1, path1) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if path == path1 &amp;& key == key1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        join_2(key1, path1, key, path)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Branch(children) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let idx = path.idx()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      match children.get(idx) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(child) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          let child = child.add_with_path(key, path.next())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Branch(children.replace(idx, child))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        None =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          let child = Flat(key, path.next())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Branch(children.add(idx, child))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Add a key to the hashset.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A : Eq + Hash] HashSet::add(self : HashSet[A], key : A) -&gt; HashSet[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match self.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; Some(Flat(key, @path.of(key)))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(node) =&gt; Some(node.add_with_path(key, @path.of(key)))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Remove an element from a set</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A : Eq + Hash] HashSet::remove(self : HashSet[A], key : A) -&gt; HashSet[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match self.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(node) =&gt; node.remove_with_path(key, @path.of(key))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">127</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">128</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">129</span>
+          <span class="line-count">0</span>
+          <span class="line-content">fn[A : Eq] Node::remove_with_path(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">130</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : Node[A],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">131</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  key : A,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">132</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  path : Path,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">133</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Node[A]? {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">134</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match self {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">135</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Leaf(key1, bucket) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">136</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if key1 == key {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">137</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        match bucket {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">138</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          @list.Empty =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">139</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          More(key2, tail=xs) =&gt; Some(Leaf(key2, xs))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">140</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">141</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else if bucket.find_index(x =&gt; key.equal(x)) is Some(index) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">142</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(Leaf(key1, bucket.remove_at(index)))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">143</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">144</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(self)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">145</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">146</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Flat(key1, path1) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">147</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if path == path1 &amp;& key == key1 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">148</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">149</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">150</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(self)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">151</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">152</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Branch(children) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">153</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let idx = path.idx()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">154</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      match children.get(idx) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">155</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        None =&gt; Some(self)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">156</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(child) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">157</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          let new_child = child.remove_with_path(key, path.next())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">158</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          let new_children = match (children.length(), new_child) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">159</span>
+          <span class="line-count">0</span>
+          <span class="line-content">            (1, None) =&gt; return None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">160</span>
+          <span class="line-count">0</span>
+          <span class="line-content">            (_, None) =&gt; children.remove(idx)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">161</span>
+          <span class="line-count">0</span>
+          <span class="line-content">            (_, Some(new_child)) =&gt; children.replace(idx, new_child)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">162</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">163</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          match new_children.data {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">164</span>
+          <span class="line-count">0</span>
+          <span class="line-content">            [Flat(key1, path1)] =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">165</span>
+          <span class="line-count">0</span>
+          <span class="line-content">              Some(Flat(key1, path1.push(new_children.elem_info.first_idx())))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">166</span>
+          <span class="line-count">0</span>
+          <span class="line-content">            _ =&gt; Some(Branch(new_children))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">167</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">168</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">169</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">170</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">171</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">172</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">173</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">174</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">175</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculate the size of a set.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">176</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">177</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// WARNING: this operation is &#96;O(N)` in set size</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">178</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#alias(size, deprecated)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">179</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A] HashSet::length(self : HashSet[A]) -&gt; Int {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">180</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  fn node_size(node) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">181</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    match node {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">182</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Leaf(_, bucket) =&gt; 1 + bucket.length()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">183</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Flat(_) =&gt; 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">184</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Branch(children) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">185</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        for i = 0, total_size = 0; i &lt; children.data.length(); {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">186</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          continue i + 1, total_size + node_size(children.data[i])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">187</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">188</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          total_size</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">189</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">190</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">191</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">192</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">193</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match self.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">194</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">195</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(node) =&gt; node_size(node)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">196</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">197</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">198</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">199</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">200</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Union two hashsets</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">201</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[K : Eq] HashSet::union(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">202</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : HashSet[K],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">203</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  other : HashSet[K],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">204</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; HashSet[K] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">205</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  fn go(node1, node2) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">206</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    match (node1, node2) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">207</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (node, Flat(key, path)) | (Flat(key, path), node) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">208</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        node.add_with_path(key, path)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">209</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Branch(children1), Branch(children2)) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">210</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Branch(children1.union(children2, go))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">211</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Leaf(key1, bucket1), Leaf(key2, bucket2)) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">212</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys1 = bucket1.add(key1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">213</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys2 = bucket2.add(key2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">214</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        match keys1.filter(k =&gt; !keys2.contains(k)) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">215</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Empty =&gt; node2</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">216</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          More(head, tail~) =&gt; Leaf(key2, bucket2 + tail.add(head))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">217</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">218</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">219</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      _ =&gt; abort(&quot;Unreachable")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">220</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">221</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">222</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">223</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match (self.0, other.0) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">224</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (None, x) | (x, None) =&gt; x</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">225</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Some(a), Some(b)) =&gt; Some(go(a, b))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">226</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">227</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">228</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">229</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">230</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Intersect two hashsets</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">231</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[K : Eq] HashSet::intersection(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">232</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : HashSet[K],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">233</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  other : HashSet[K],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">234</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; HashSet[K] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">235</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  fn go(node1, node2) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">236</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    match (node1, node2) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">237</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (node, Flat(key, path) as flat) | (Flat(key, path) as flat, node) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">238</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        if node.contains(key, path) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">239</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Some(flat)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">240</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">241</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">242</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">243</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Branch(children1), Branch(children2)) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">244</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        match children1.intersection(children2, go) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">245</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          None =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">246</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Some({ data: [Flat(key, path)], elem_info }) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">247</span>
+          <span class="line-count">0</span>
+          <span class="line-content">            Some(Flat(key, path.push(elem_info.first_idx())))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">248</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Some(children) =&gt; Some(Branch(children))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">249</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">250</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Leaf(key1, bucket1), Leaf(key2, bucket2)) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">251</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys1 = bucket1.add(key1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">252</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys2 = bucket2.add(key2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">253</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        match keys1.filter(keys2.contains(_)) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">254</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Empty =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">255</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          More(head, tail~) =&gt; Some(Leaf(head, tail))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">256</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">257</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">258</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      _ =&gt; abort(&quot;Unreachable")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">259</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">260</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">261</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">262</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match (self.0, other.0) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">263</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (None, _) | (_, None) =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">264</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Some(a), Some(b)) =&gt; go(a, b)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">265</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">266</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">267</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">268</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">269</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Difference of two hashsets: elements in &#96;self` but not in `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">270</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[K : Eq] HashSet::difference(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">271</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : HashSet[K],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">272</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  other : HashSet[K],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">273</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; HashSet[K] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">274</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  fn go(node1 : Node[_], node2) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">275</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    match (node1, node2) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">276</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (node, Flat(k, path)) =&gt; node.remove_with_path(k, path)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">277</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Flat(key, path) as flat, node) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">278</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        if node.contains(key, path) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">279</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">280</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">281</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Some(flat)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">282</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">283</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Branch(children1), Branch(children2)) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">284</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        match children1.difference(children2, go) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">285</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          None =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">286</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Some({ data: [Flat(key, path)], elem_info }) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">287</span>
+          <span class="line-count">0</span>
+          <span class="line-content">            Some(Flat(key, path.push(elem_info.first_idx())))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">288</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Some(children) =&gt; Some(Branch(children))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">289</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">290</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      (Leaf(key1, bucket1), Leaf(key2, bucket2)) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">291</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys1 = bucket1.add(key1)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">292</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys2 = bucket2.add(key2)</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">293</span>
+          <span class="line-count">66</span>
+          <span class="line-content">        match keys1.filter(k =&gt; !keys2.contains(k)) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">294</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          Empty =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">295</span>
+          <span class="line-count">0</span>
+          <span class="line-content">          More(head, tail~) =&gt; Some(Leaf(head, tail))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">296</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">297</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">298</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      _ =&gt; abort(&quot;Unreachable")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">299</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">300</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">301</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">302</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match (self.0, other.0) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">303</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (None, _) =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">304</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (_, None) =&gt; self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">305</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Some(a), Some(b)) =&gt; go(a, b)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">306</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">307</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">308</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">309</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">310</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns true if the hash set is empty.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">311</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A] HashSet::is_empty(self : HashSet[A]) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">312</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.0 is None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">313</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">314</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">315</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">316</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Iterate through the elements in a hash set</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">317</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A] HashSet::each(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">318</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : HashSet[A],</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">319</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  f : (A) -&gt; Unit raise?,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">320</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Unit raise? {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">321</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  fn go(node) raise? {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">322</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    match node {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">323</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Leaf(k, bucket) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">324</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        f(k)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">325</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        bucket.each(f)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">326</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">327</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Flat(k, _) =&gt; f(k)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">328</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Branch(children) =&gt; children.each(go)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">329</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">330</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">331</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">332</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match self.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">333</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; ()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">334</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(node) =&gt; go(node)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">335</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">336</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">337</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">338</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">339</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converted to Iter</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">340</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A] HashSet::iter(self : HashSet[A]) -&gt; Iter[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">341</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  fn go(node) -&gt; Iter[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">342</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    match node {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">343</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Leaf(k, bucket) =&gt; Iter::singleton(k) + bucket.iter()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">344</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Flat(k, _) =&gt; Iter::singleton(k)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">345</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Branch(children) =&gt; children.data.iter().flat_map(go)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">346</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">347</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">348</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">349</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match self.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">350</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; Iter::empty()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">351</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(node) =&gt; go(node)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">352</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">353</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">354</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">355</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">356</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converted to Iterator</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">357</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A] HashSet::iterator(self : HashSet[A]) -&gt; Iterator[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">358</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  enum CurrNode {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">359</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Tree(Node[A])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">360</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Bucket(@list.List[A])</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">361</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">362</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let empty = Bucket(@list.new())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">363</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut curr_node = match self.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">364</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Some(tree) =&gt; Tree(tree)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">365</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    None =&gt; empty</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">366</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">367</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let mut curr_index = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">368</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let parents = []</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">369</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iterator::new(fn() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">370</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    loop curr_node {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">371</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Tree(Flat(x, _)) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">372</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        curr_node = empty</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">373</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(x)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">374</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">375</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Tree(Leaf(x, bucket)) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">376</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        curr_node = Bucket(bucket)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">377</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(x)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">378</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">379</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Bucket(More(x, tail~)) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">380</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        curr_node = Bucket(tail)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">381</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        Some(x)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">382</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">383</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Tree(Branch(children)) as n if curr_index &lt; children.length() =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">384</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let child = children.data[curr_index]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">385</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        parents.push((n, curr_index + 1))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">386</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        curr_index = 0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">387</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        continue Tree(child)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">388</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">389</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Bucket(Empty) | Tree(Branch(_)) if parents.pop()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">390</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        is Some((parent, parent_index)) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">391</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        curr_node = parent</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">392</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        curr_index = parent_index</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">393</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        continue parent</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">394</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">395</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      Bucket(Empty) | Tree(Branch(_)) =&gt; None</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">396</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">397</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">398</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">399</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">400</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">401</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#as_free_fn</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">402</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A : Eq + Hash] HashSet::from_iter(iter : Iter[A]) -&gt; HashSet[A] {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">403</span>
+          <span class="line-count">19</span>
+          <span class="line-content">  iter.fold(init=new(), (s, e) =&gt; s.add(e))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">404</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">405</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">406</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">407</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#as_free_fn</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">408</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A : Eq + Hash] HashSet::from_iterator(iter : Iterator[A]) -&gt; HashSet[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">409</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  iter.fold(init=new(), (s, e) =&gt; s.add(e))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">410</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">411</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">412</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">413</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl[A : Show] Show for HashSet[A] with output(self, logger) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">414</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  logger.write_iter(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">415</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    self.iter(),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">416</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    prefix=&quot;@immut/hashset.from_array([",</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">417</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    suffix=&quot;])",</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">418</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  )</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">419</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">420</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">421</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">422</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#as_free_fn</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">423</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#alias(of, deprecated=&quot;Use from_array instead")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">424</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#as_free_fn(of, deprecated=&quot;Use from_array instead")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">425</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn[A : Eq + Hash] HashSet::from_array(arr : ArrayView[A]) -&gt; HashSet[A] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">426</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  loop (arr.length(), new()) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">427</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (0, set) =&gt; set</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">428</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (n, set) =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">429</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      let k = arr[n - 1]</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">430</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      continue (n - 1, set.add(k))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">431</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">432</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">433</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">434</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">435</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">436</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl[A : Hash] Hash for HashSet[A] with hash_combine(self, hasher) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">437</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hasher.combine(self.iter().fold(init=0, (x, y) =&gt; x ^ y.hash()))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">438</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">439</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">440</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">441</span>
+          <span class="line-count">0</span>
+          <span class="line-content">impl[A : Eq] Eq for Node[A] with equal(self, other) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">442</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  match (self, other) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">443</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Leaf(x, xs), Leaf(y, ys)) =&gt;</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">444</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      xs.length() == ys.length() &amp;&</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">445</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">446</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys1 = xs.add(x)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">447</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        let keys2 = ys.add(y)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">448</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        keys1.iter().all(keys2.contains(_))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">449</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">450</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Flat(x, pathx), Flat(y, pathy)) =&gt; pathx == pathy &amp;& x == y</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">451</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    (Branch(xs), Branch(ys)) =&gt; xs == ys</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">452</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    _ =&gt; false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">453</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">454</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">455</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">456</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">457</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl[K : Eq + Hash + @quickcheck.Arbitrary] @quickcheck.Arbitrary for HashSet[</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">458</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  K,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">459</span>
+          <span class="line-count">0</span>
+          <span class="line-content">] with arbitrary(size, rs) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">460</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  @quickcheck.Arbitrary::arbitrary(size, rs) |&gt; from_array</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">461</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">462</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">463</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">464</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;hash" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">465</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  assert_eq(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">466</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Hash::hash(from_array([1, 2, 3, 4])),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">467</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Hash::hash(from_array([3, 2]).add(1).add(4)),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">468</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  )</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">469</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  assert_not_eq(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">470</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Hash::hash(from_array([1, 2, 3])),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">471</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    Hash::hash(from_array([1, 2, 4])),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">472</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  )</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">473</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">474</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">475</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">476</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;eq" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">477</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  assert_eq(from_array([1, 2, 3, 4]), from_array([3, 2]).add(1).add(4))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">478</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  assert_not_eq(from_array([1, 2, 3]), from_array([1, 2, 4]))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">479</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">480</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

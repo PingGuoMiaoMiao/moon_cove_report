@@ -9,7 +9,7 @@ pub fn serialize_bisect(data : CoverageData) -> String {
 
   // 文件数量
   buffer.write_object(" ")
-  buffer.write_object(data.files.size().to_string())
+  buffer.write_object(data.files.length().to_string())
 
   // 遍历每个文件
   data.files.each(fn(filename : String, coverage : FileCoverage) {
@@ -24,8 +24,8 @@ pub fn serialize_bisect(data : CoverageData) -> String {
     // 点位数据（每两个元素表示一个点位）
     let mut points_arr = @list.empty()
     coverage.points.each(fn(point : CoveragePoint) {
-      points_arr = @list.add(points_arr, point.start_offset)
-      points_arr = @list.add(points_arr, point.end_offset)
+      points_arr = @list.cons(point.start_offset, points_arr)
+      points_arr = @list.cons(point.end_offset, points_arr)
     })
 
     // 点位数组长度
@@ -41,7 +41,7 @@ pub fn serialize_bisect(data : CoverageData) -> String {
     // 执行次数数组
     let mut counts_arr = @list.empty()
     coverage.points.each(fn(point : CoveragePoint) {
-      counts_arr = @list.add(counts_arr, point.count)
+      counts_arr = @list.cons(point.count, counts_arr)
     })
 
     // 执行次数数组长度

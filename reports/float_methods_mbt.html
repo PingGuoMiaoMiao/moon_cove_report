@@ -1,0 +1,4335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>float/methods.mbt - Coverage Report</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; padding: 0; line-height: 1.6; background-color: #f8f8f8; }
+      #header { text-align: center; margin-bottom: 20px; padding: 20px; background-color: white; border-bottom: 1px solid #ddd; }
+      h1 { margin: 0; color: #333; }
+      h2 { margin: 10px 0 0 0; font-size: 24px; color: #4CAF50; }
+      .back-link { display: inline-block; margin: 10px 20px; padding: 5px 10px; background-color: #f0f0f0; border: 1px solid #ddd; border-radius: 3px; text-decoration: none; color: #333; }
+      .back-link:hover { background-color: #e0e0e0; }
+      .file-details { background-color: white; margin: 0 auto; max-width: 1200px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 20px; }
+      .file-header { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+      .line-coverage { font-family: monospace; font-size: 14px; line-height: 1.4; }
+      .line-number { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #999; user-select: none; }
+      .line-count { display: inline-block; width: 40px; text-align: right; margin-right: 10px; color: #4CAF50; font-weight: bold; user-select: none; }
+      .line-content { white-space: pre-wrap; }
+      .covered-line { background-color: #e8f5e9; }
+      .uncovered-line { background-color: #ffebee; }
+      .partial-line { background-color: #fff8e1; }
+    </style>
+  </head>
+  <body>
+    <a href="index.html" class="back-link">← Back to file list</a>
+    <div class="file-details">
+      <div class="file-header">
+        <h1>float/methods.mbt</h1>
+        <h2>95.65% covered</h2>
+      </div>
+      <div class="line-coverage">
+        <div class="uncovered-line">
+          <span class="line-number">1</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Copyright 2025 International Digital Economy Academy</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">2</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">3</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Licensed under the Apache License, Version 2.0 (the &quot;License");</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">4</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// you may not use this file except in compliance with the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">5</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// You may obtain a copy of the License at</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">6</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">7</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//     http://www.apache.org/licenses/LICENSE-2.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">8</span>
+          <span class="line-count">0</span>
+          <span class="line-content">//</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">9</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// Unless required by applicable law or agreed to in writing, software</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">10</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// distributed under the License is distributed on an &quot;AS IS" BASIS,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">11</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">12</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// See the License for the specific language governing permissions and</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">13</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// limitations under the License.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">14</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">15</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">16</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a floating-point number to its string representation.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">17</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">18</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">19</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">20</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">21</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;logger` : The logger to write the string representation to.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">22</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">23</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">24</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">25</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">26</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f : Float = 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">27</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let s = f.to_double().to_string()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">28</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(s, content=&quot;3.140000104904175")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">29</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">30</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Show for Float with output(self, logger) {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">31</span>
+          <span class="line-count">318</span>
+          <span class="line-content">  logger.write_string(self.to_double().to_string())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">32</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">33</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">34</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">35</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a default value for the &#96;Float` type, which is `0.0`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">36</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">37</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a &#96;Float` value initialized to zero.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">38</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">39</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">40</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">41</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">42</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(Float::default(), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">43</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">44</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Default for Float with default() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">45</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">46</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">47</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">48</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">49</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Combines the hash value of a floating-point number with an existing hasher.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">50</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">51</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">52</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">53</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number to be hashed.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">54</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;hasher` : The hasher object to combine the hash value with.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">55</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">56</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">57</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">58</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">59</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x : Float = 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">60</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let y : Float = 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">61</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   // Same values should produce same hash combinations</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">62</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(Hash::hash(x) == Hash::hash(y), content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">63</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">64</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Hash for Float with hash_combine(self, hasher) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">65</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  hasher.combine_uint(self.reinterpret_as_uint())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">66</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">67</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">68</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">69</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a floating-point number to a sequence of bytes in big-endian byte</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">70</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// order. In big-endian order, the most significant byte is stored at the lowest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">71</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// memory address.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">72</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">73</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">74</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">75</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;float` : The floating-point number to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">76</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">77</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a sequence of 4 bytes representing the floating-point number in IEEE</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">78</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// 754 single-precision format with big-endian byte order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">79</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">80</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">81</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">82</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">83</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// let x : Float = 1.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">84</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">85</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   x.to_be_bytes(),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">86</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   content=(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">87</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///     #|b&quot;?\x80\x00\x00"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">88</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   ),</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">89</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// )</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">90</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">91</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::to_be_bytes(self : Float) -&gt; Bytes {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">92</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.reinterpret_as_uint().to_be_bytes()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">93</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">94</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">95</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">96</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a floating-point number to its binary representation in</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">97</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// little-endian byte order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">98</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">99</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">100</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">101</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;float` : The floating-point number to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">102</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">103</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a sequence of bytes representing the float value in little-endian</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">104</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// order (least significant byte first).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">105</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">106</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">107</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">108</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">109</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f : Float = 1.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">110</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let bytes = f.to_le_bytes()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">111</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(bytes.length(), content=&quot;4")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">112</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">113</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::to_le_bytes(self : Float) -&gt; Bytes {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">114</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.reinterpret_as_uint().to_le_bytes()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">115</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">116</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">117</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">118</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Determines if the floating-point number is positive or negative infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">119</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">120</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">121</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">122</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number to be checked.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">123</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">124</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a boolean value indicating whether the number is positive or negative</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">125</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">126</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">127</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">128</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">129</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">130</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.infinity.is_inf(), content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">131</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.neg_infinity.is_inf(), content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">132</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((1.0 : Float).is_inf(), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">133</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">134</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::is_inf(self : Float) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">135</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self.is_pos_inf() || self.is_neg_inf()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">136</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">137</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">138</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">139</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Determines if the floating-point number is positive infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">140</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">141</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">142</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">143</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number to be checked.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">144</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">145</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a boolean value indicating whether the number is positive infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">146</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">147</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">148</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">149</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">150</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.infinity.is_pos_inf(), content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">151</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((1.0 : Float).is_pos_inf(), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">152</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.neg_infinity.is_pos_inf(), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">153</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">154</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::is_pos_inf(self : Float) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">155</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self &gt; max_value</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">156</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">157</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">158</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">159</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Determines if the floating-point number is negative infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">160</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">161</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">162</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">163</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number to be checked.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">164</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">165</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a boolean value indicating whether the number is negative infinity.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">166</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">167</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">168</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">169</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">170</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.neg_infinity.is_neg_inf(), content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">171</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((1.0 : Float).is_neg_inf(), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">172</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.infinity.is_neg_inf(), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">173</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">174</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::is_neg_inf(self : Float) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">175</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self &lt; min_value</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">176</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">177</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">178</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">179</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Determines if the floating-point number is NaN (Not a Number).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">180</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">181</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">182</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">183</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number to be checked.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">184</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">185</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a boolean value indicating whether the number is NaN.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">186</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">187</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">188</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">189</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">190</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.not_a_number.is_nan(), content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">191</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((1.0 : Float).is_nan(), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">192</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.infinity.is_nan(), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">193</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">194</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::is_nan(self : Float) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">195</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self != self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">196</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">197</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">198</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">199</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Determines whether two floating-point numbers are approximately equal within</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">200</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// specified tolerances.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">201</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// The implementation follows the algorithm described in PEP 485 for Python&#39;s</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">202</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;math.isclose()`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">203</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">204</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">205</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">206</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">207</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">208</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;relative_tolerance` : The relative tolerance for the comparison. Must be</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">209</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// non-negative. Defaults to 1e-9.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">210</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;absolute_tolerance` : The absolute tolerance for the comparison. Must be</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">211</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// non-negative. Defaults to 0.0.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">212</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">213</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns whether the two numbers are considered approximately equal. Returns</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">214</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;true` if the numbers are exactly equal or if they are within either the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">215</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// relative or absolute tolerance. Returns &#96;false` if either number is infinite.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">216</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">217</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">218</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">219</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">220</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x = 1.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">221</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let y = 1.000000001</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">222</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x.is_close(y), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">223</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x.is_close(y, relative_tolerance=1.0e-10), content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">224</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(@float.infinity.is_close(@float.infinity), content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">225</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">226</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::is_close(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">227</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : Self,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">228</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  other : Self,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">229</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  relative_tolerance? : Self = 1.0e-09,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">230</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  absolute_tolerance? : Self = 0.0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">231</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Bool {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">232</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if relative_tolerance &lt; 0.0 || absolute_tolerance < 0.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">233</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    abort(&quot;Tolerances must be non-negative")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">234</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">235</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self == other {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">236</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return true</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">237</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">238</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if self.is_inf() || other.is_inf() {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">239</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return false</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">240</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">241</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let diff = (other - self).abs()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">242</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  return (</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">243</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      diff &lt;= (relative_tolerance * other).abs() ||</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">244</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      diff &lt;= (relative_tolerance * self).abs()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">245</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    ) ||</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">246</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    diff &lt;= absolute_tolerance</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">247</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">248</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">249</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">250</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculates the modulo operation between two floating-point numbers.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">251</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">252</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">253</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">254</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The dividend floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">255</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The divisor floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">256</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">257</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns the remainder of the division of &#96;self` by `other`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">258</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">259</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">260</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">261</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">262</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((5.7 : Float).mod(2.0), content=&quot;1.6999998092651367")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">263</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((-5.7 : Float).mod(2.0), content=&quot;-1.6999998092651367")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">264</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">265</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Mod for Float with mod(self : Float, other : Float) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">266</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Float::from_double(self.to_double() % other.to_double())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">267</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">268</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">269</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">270</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Creates an iterator that iterates over a range of Float with default step 1.0 .</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">271</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">272</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Arguments</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">273</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">274</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;start` - The starting value of the range (inclusive).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">275</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;end` - The ending value of the range (exclusive).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">276</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;inclusive` - Whether the ending value is inclusive (default false).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">277</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">278</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Returns</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">279</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">280</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator that iterates over the range of Float from &#96;start` to `end - 1`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">281</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#deprecated(&quot;Use &#96;..&lt;` in for loop or `until` method instead", skip_current_package=false)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">282</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#coverage.skip</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">283</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::upto(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">284</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : Float,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">285</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end : Float,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">286</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inclusive? : Bool = false,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">287</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Iter[Float] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">288</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Iter::new(yield_ =&gt; {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">289</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    let mut i = self</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">290</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    while i &lt; end || (inclusive &amp;& i == end) {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">291</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if yield_(i) is IterEnd {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">292</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        break IterEnd</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">293</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">294</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      if i == end {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">295</span>
+          <span class="line-count">0</span>
+          <span class="line-content">        break IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">296</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">297</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      i += 1</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">298</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">299</span>
+          <span class="line-count">0</span>
+          <span class="line-content">      IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">300</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">301</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">302</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">303</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">304</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">305</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Creates an iterator that iterates over a range of Float with default step 1.0 .</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">306</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// To grow the range downward, set the &#96;step` parameter to a negative value.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">307</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">308</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Arguments</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">309</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">310</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;start` - The starting value of the range (inclusive).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">311</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;end` - The ending value of the range (exclusive by default).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">312</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;step` - The step size of the range (default 1.0).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">313</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;inclusive` - Whether the ending value is inclusive (default false).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">314</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">315</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// # Returns</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">316</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">317</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an iterator that iterates over the range of Float from &#96;start` to `end - 1`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">318</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::until(</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">319</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  self : Float,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">320</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  end : Float,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">321</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  step? : Float = 1.0,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">322</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inclusive? : Bool = false,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">323</span>
+          <span class="line-count">0</span>
+          <span class="line-content">) -&gt; Iter[Float] {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">324</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  if step == 0.0 {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">325</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    return Iter::empty()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">326</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">327</span>
+          <span class="line-count">191</span>
+          <span class="line-content">  Iter::new(yield_ =&gt; {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">328</span>
+          <span class="line-count">191</span>
+          <span class="line-content">    let mut i = self</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">329</span>
+          <span class="line-count">191</span>
+          <span class="line-content">    while (step &gt; 0.0 &amp;& i &lt; end) ||</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">330</span>
+          <span class="line-count">191</span>
+          <span class="line-content">          (step &lt; 0.0 &amp;& i &gt; end) ||</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">331</span>
+          <span class="line-count">191</span>
+          <span class="line-content">          (inclusive &amp;& i == end) {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">332</span>
+          <span class="line-count">191</span>
+          <span class="line-content">      if yield_(i) is IterEnd {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">333</span>
+          <span class="line-count">191</span>
+          <span class="line-content">        break IterEnd</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">334</span>
+          <span class="line-count">191</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">335</span>
+          <span class="line-count">191</span>
+          <span class="line-content">      let next = i + step</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">336</span>
+          <span class="line-count">191</span>
+          <span class="line-content">      if (step &gt; 0.0 &amp;& next >= i) || (step &lt; 0.0 && next <= i) {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">337</span>
+          <span class="line-count">191</span>
+          <span class="line-content">        i = next</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">338</span>
+          <span class="line-count">191</span>
+          <span class="line-content">      } else {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">339</span>
+          <span class="line-count">191</span>
+          <span class="line-content">        break IterContinue</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">340</span>
+          <span class="line-count">191</span>
+          <span class="line-content">      }</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">341</span>
+          <span class="line-count">191</span>
+          <span class="line-content">    } else {</span>
+        </div>
+        <div class="covered-line">
+          <span class="line-number">342</span>
+          <span class="line-count">191</span>
+          <span class="line-content">      IterContinue</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">343</span>
+          <span class="line-count">0</span>
+          <span class="line-content">    }</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">344</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  })</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">345</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">346</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">347</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">348</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a 32-bit floating-point number to a double-precision (64-bit)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">349</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">350</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">351</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">352</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">353</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The 32-bit floating-point number to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">354</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">355</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a double-precision floating-point number that preserves the exact</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">356</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// value of the input. Since double-precision has more bits than</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">357</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// single-precision, this conversion is always exact and never loses precision.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">358</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">359</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">360</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">361</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">362</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f = Float::from_double(3.14)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">363</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(f.to_double(), content=&quot;3.140000104904175")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">364</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">365</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::to_double(self : Float) -&gt; Double = &quot;%f32.to_f64"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">366</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">367</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">368</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl ToJson for Float with to_json(self : Float) -&gt; Json {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">369</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Json::number(self.to_double())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">370</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">371</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">372</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">373</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Calculates the square root of a floating-point number. For non-negative</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">374</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// numbers, returns the principal square root. For negative numbers or NaN,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">375</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// returns NaN.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">376</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">377</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">378</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">379</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number whose square root is to be calculated.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">380</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">381</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit floating-point number representing the square root of the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">382</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// input value:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">383</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">384</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * For a positive number, returns its principal square root</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">385</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * For zero (positive or negative), returns zero with the same sign</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">386</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * For NaN or negative numbers, returns NaN</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">387</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">388</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">389</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">390</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">391</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x = Float::from_double(16.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">392</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let root = x.sqrt()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">393</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(root.to_double(), content=&quot;4")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">394</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let neg = Float::from_double(-4.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">395</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let neg_root = neg.sqrt()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">396</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(neg_root.to_double(), content=&quot;NaN")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">397</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">398</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::sqrt(self : Float) -&gt; Float = &quot;%f32.sqrt"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">399</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">400</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">401</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Reinterprets the bits of a 32-bit floating-point number as a 32-bit signed</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">402</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// integer without performing any numeric conversion. The bit pattern is</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">403</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// preserved exactly, only the type interpretation changes.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">404</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">405</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">406</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">407</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The 32-bit floating-point number whose bits are to be</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">408</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// reinterpreted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">409</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">410</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit signed integer that has the same bit pattern as the input</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">411</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">412</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">413</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">414</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">415</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">416</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f = Float::from_double(1.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">417</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   // IEEE 754 representation of 1.0 is 0x3F800000</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">418</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(f.reinterpret_as_int(), content=&quot;1065353216")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">419</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">420</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::reinterpret_as_int(self : Float) -&gt; Int = &quot;%f32.to_i32_reinterpret"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">421</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">422</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">423</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Performs unary negation on a 32-bit floating-point number. Returns the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">424</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// arithmetic inverse of the operand.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">425</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">426</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">427</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">428</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The floating-point number to negate.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">429</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">430</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a new floating-point number with the same magnitude but opposite sign</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">431</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// as the input. Special cases:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">432</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">433</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Negating NaN returns NaN</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">434</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Negating +0.0 returns -0.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">435</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Negating -0.0 returns +0.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">436</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Negating +Infinity returns -Infinity</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">437</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Negating -Infinity returns +Infinity</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">438</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">439</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">440</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">441</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">442</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f = Float::from_double(3.14)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">443</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((-f).to_double(), content=&quot;-3.140000104904175")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">444</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let zero = Float::from_double(0.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">445</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((-zero).to_double(), content=&quot;0")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">446</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">447</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Neg for Float with neg(self) = &quot;%f32.neg"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">448</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">449</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">450</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Performs addition between two single-precision floating-point numbers.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">451</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">452</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">453</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">454</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first floating-point operand.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">455</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second floating-point operand to be added to the first</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">456</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// operand.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">457</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">458</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a single-precision floating-point number representing the sum of the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">459</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// two operands.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">460</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">461</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">462</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">463</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">464</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let a = Float::from_double(3.14)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">465</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let b = Float::from_double(2.86)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">466</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let sum = a + b</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">467</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(sum.to_double(), content=&quot;6")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">468</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">469</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Add for Float with add(self, other) = &quot;%f32.add"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">470</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">471</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">472</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Performs subtraction between two single-precision floating-point numbers.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">473</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">474</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">475</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">476</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first floating-point number (minuend).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">477</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second floating-point number (subtrahend).</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">478</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">479</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a new floating-point number representing the difference between</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">480</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;self` and `other`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">481</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">482</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">483</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">484</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">485</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x = Float::from_double(3.14)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">486</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let y = Float::from_double(1.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">487</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let result = x - y</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">488</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(result.to_double(), content=&quot;2.140000104904175")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">489</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">490</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Sub for Float with sub(self, other) = &quot;%f32.sub"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">491</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">492</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">493</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Performs multiplication between two single-precision floating-point numbers</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">494</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// according to IEEE 754 rules.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">495</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">496</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">497</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">498</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first floating-point number operand.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">499</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second floating-point number operand to multiply with the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">500</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// first.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">501</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">502</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a single-precision floating-point number that is the product of the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">503</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// two operands.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">504</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">505</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">506</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">507</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">508</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x = Float::from_int(2)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">509</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let y = Float::from_int(3)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">510</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let z = x * y</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">511</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(z.to_double(), content=&quot;6")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">512</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">513</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Mul for Float with mul(self, other) = &quot;%f32.mul"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">514</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">515</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">516</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Performs division between two 32-bit floating-point numbers according to IEEE</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">517</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// 754 rules.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">518</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">519</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">520</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">521</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The dividend floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">522</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The divisor floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">523</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">524</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a new floating-point number representing the quotient of the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">525</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// division. Special cases follow IEEE 754 rules:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">526</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">527</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Division by zero returns infinity (with the appropriate sign)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">528</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Division of zero by zero returns NaN</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">529</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Division of infinity by infinity returns NaN</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">530</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">531</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">532</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">533</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">534</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let a = Float::from_double(6.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">535</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let b = Float::from_double(2.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">536</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let result = (a / b).to_double()</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">537</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(result, content=&quot;3")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">538</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect((Float::from_double(0.0) / Float::from_double(0.0)).to_double(), content=&quot;NaN")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">539</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">540</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Div for Float with div(self, other) = &quot;%f32.div"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">541</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">542</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">543</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Tests two floating-point numbers for equality. Follows IEEE 754 equality</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">544</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// comparison rules, where NaN values are not equal to any value, including</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">545</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// themselves.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">546</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">547</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">548</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">549</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">550</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">551</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">552</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns &#96;true` if both numbers are equal, `false` otherwise. Note that `-0.0`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">553</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// and &#96;+0.0` are considered equal.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">554</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">555</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">556</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">557</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">558</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x = 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">559</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let y = 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">560</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let z = 0.0 / 0.0 // NaN</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">561</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x == y, content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">562</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(z == z, content=&quot;false") // NaN is not equal to itself</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">563</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">564</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Eq for Float with equal(self : Float, other : Float) -&gt; Bool = &quot;%f32.eq"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">565</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">566</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">567</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Tests if two single-precision floating-point numbers are not equal. This</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">568</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// operation follows IEEE 754 rules for floating-point comparison, including</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">569</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// special handling of NaN values.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">570</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">571</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">572</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">573</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">574</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">575</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">576</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns &#96;true` if the two floating-point numbers are not equal, `false` if</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">577</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// they are equal. Note that if either operand is NaN, the result is &#96;true`.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">578</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">579</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">580</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">581</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">582</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x = Float::from_double(1.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">583</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let y = Float::from_double(2.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">584</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let nan = Float::from_double(0.0 / 0.0)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">585</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x != y, content=&quot;true")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">586</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x != x, content=&quot;false")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">587</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(nan != nan, content=&quot;true") // NaN is not equal to itself</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">588</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">589</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::op_neq(self : Float, other : Float) -&gt; Bool = &quot;%f32.ne"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">590</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">591</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">592</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Compares two 32-bit floating-point numbers and returns their relative order.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">593</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">594</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">595</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">596</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The first floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">597</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;other` : The second floating-point number to compare.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">598</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">599</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an integer indicating the relative order:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">600</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">601</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * A negative value if &#96;self` is less than `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">602</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * Zero if &#96;self` equals `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">603</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * A positive value if &#96;self` is greater than `other`</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">604</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">605</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">606</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">607</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">608</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let a = 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">609</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let b = 2.718</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">610</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(a.compare(b), content=&quot;1") // 3.14 &gt; 2.718</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">611</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(b.compare(a), content=&quot;-1") // 2.718 &lt; 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">612</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(a.compare(a), content=&quot;0") // 3.14 = 3.14</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">613</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">614</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for Float with compare(self, other) = &quot;%f32.compare"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">615</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">616</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">617</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for Float with op_lt(x, y) = &quot;%f32.lt"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">618</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">619</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">620</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for Float with op_le(x, y) = &quot;%f32.le"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">621</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">622</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">623</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for Float with op_gt(x, y) = &quot;%f32.gt"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">624</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">625</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">626</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub impl Compare for Float with op_ge(x, y) = &quot;%f32.ge"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">627</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">628</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">629</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Reinterprets the bits of a 32-bit floating-point number as an unsigned 32-bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">630</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// integer without performing any numeric conversion. Preserves the exact bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">631</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// pattern of the input value, only changing how these bits are interpreted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">632</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">633</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">634</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">635</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;float` : The 32-bit floating-point number whose bits are to be</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">636</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// reinterpreted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">637</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">638</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns an unsigned 32-bit integer (&#96;UInt`) that has the same bit pattern as</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">639</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the input floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">640</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">641</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">642</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">643</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">644</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let x : Float = 1.0</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">645</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(x.reinterpret_as_uint(), content=&quot;1065353216") // Decimal representation of 0x3F800000</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">646</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">647</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::reinterpret_as_uint(self : Float) -&gt; UInt = &quot;%f32.to_i32_reinterpret"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">648</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">649</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">650</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Reinterprets the bits of a 32-bit integer as a single-precision</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">651</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point number according to IEEE 754 standard. The bit pattern of the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">652</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// input is preserved, only the type interpretation changes.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">653</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">654</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">655</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">656</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The 32-bit integer whose bits are to be reinterpreted as a</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">657</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// single-precision floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">658</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">659</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit floating-point number (&#96;Float`) that has the same bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">660</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// pattern as the input integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">661</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">662</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">663</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">664</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">665</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// // 0x3F800000 represents 1.0 in IEEE 754 single-precision format</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">666</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// let n = 1065353216 // 0x3F800000</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">667</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(Float::reinterpret_from_int(n), content=&quot;1") </span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">668</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">669</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// TODO(upstream): no test entry found</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">670</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::reinterpret_from_int(self : Int) -&gt; Float = &quot;%i32.to_f32_reinterpret"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">671</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">672</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">673</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Reinterprets the bits of an unsigned 32-bit integer as a single-precision</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">674</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point number (IEEE 754). The bit pattern is preserved exactly, only</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">675</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the type interpretation changes.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">676</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">677</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">678</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">679</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The unsigned 32-bit integer whose bits are to be reinterpreted as</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">680</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// a single-precision floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">681</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">682</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a single-precision floating-point number (&#96;Float`) whose bit pattern</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">683</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// is identical to the input integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">684</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">685</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">686</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">687</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">688</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// let n = 0x3F800000U // Bit pattern for 1.0f</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">689</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// inspect(Float::reinterpret_from_uint(n), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">690</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">691</span>
+          <span class="line-count">0</span>
+          <span class="line-content">// TODO(upstream): no test entry found</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">692</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::reinterpret_from_uint(self : UInt) -&gt; Float = &quot;%i32.to_f32_reinterpret"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">693</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">694</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">695</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;Float::reinterpret" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">696</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(Float::reinterpret_from_int(1065353216), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">697</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(Float::reinterpret_from_uint(0x3F800000), content=&quot;1")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">698</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">699</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">700</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">701</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts an integer to a 32-bit floating-point number. The conversion is</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">702</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// exact for small integers, but may lose precision for large integers due to</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">703</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the limited precision of the floating-point format.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">704</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">705</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">706</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">707</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;number` : The integer value to be converted to a floating-point number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">708</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">709</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit floating-point number representing the same value as the</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">710</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// input integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">711</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">712</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">713</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">714</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">715</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let n = 42</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">716</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f = Float::from_int(n)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">717</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   // Convert back to double for comparison since Float doesn&#39;t implement Show</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">718</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(f.to_double(), content=&quot;42")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">719</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">720</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_int(self : Int) -&gt; Float = &quot;%i32.to_f32"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">721</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">722</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">723</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a byte value to a 32-bit floating-point number (IEEE 754</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">724</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// single-precision format). The byte value is treated as an unsigned 8-bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">725</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// integer during the conversion.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">726</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">727</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">728</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">729</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;byte` : The byte value to be converted to a float.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">730</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">731</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit floating-point number representing the byte value.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">732</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">733</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">734</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">735</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">736</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let b = b&#39;\xFF' // 255 in decimal</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">737</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f = Float::from_byte(b)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">738</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   // Convert to double for comparison since Float doesn&#39;t implement Show</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">739</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(f.to_double(), content=&quot;255")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">740</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">741</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_byte(self : Byte) -&gt; Float = &quot;%byte.to_f32"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">742</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">743</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">744</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a double-precision floating-point number to a single-precision</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">745</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point number. The conversion may result in a loss of precision due</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">746</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// to the reduced number of bits available in the single-precision format.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">747</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">748</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">749</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">750</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;value` : The double-precision floating-point number to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">751</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">752</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a single-precision floating-point number that represents the closest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">753</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// possible value to the input double-precision number.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">754</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">755</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">756</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">757</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">758</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let d = 3.14159265359</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">759</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(Float::from_double(d).to_double(), content=&quot;3.1415927410125732") // Note the loss of precision</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">760</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">761</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_double(self : Double) -&gt; Float = &quot;%f64.to_f32"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">762</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">763</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">764</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts an unsigned 32-bit integer to a single-precision floating-point</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">765</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// number. Due to the limited precision of the 32-bit floating-point format,</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">766</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// values above 16777216 (2^24) may lose precision during conversion.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">767</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">768</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">769</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">770</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The unsigned 32-bit integer to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">771</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">772</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit floating-point number that represents the same numerical</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">773</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// value as the input unsigned integer.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">774</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">775</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">776</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">777</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">778</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let n = 42U</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">779</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(Float::from_uint(n).to_double(), content=&quot;42")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">780</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let big = 16777216U // 2^24</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">781</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(Float::from_uint(big).to_double(), content=&quot;16777216") // Last precisely representable integer</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">782</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">783</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_uint(self : UInt) -&gt; Float = &quot;%u32.to_f32"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">784</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">785</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">786</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts an unsigned 64-bit integer to a 32-bit floating-point number. Due to</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">787</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point precision limitations, the conversion may lose precision if</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">788</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the integer value is too large to be represented exactly as a float.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">789</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">790</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">791</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">792</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The unsigned 64-bit integer to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">793</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">794</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit floating-point number that represents the input value. If</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">795</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// the input value is too large to be represented exactly, the result will be</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">796</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// rounded to the nearest representable float value.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">797</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">798</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">799</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">800</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">801</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let n = 42UL</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">802</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(Float::from_uint64(n).to_double(), content=&quot;42")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">803</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let big = 18446744073709551615UL // UInt64::max_value</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">804</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(Float::from_uint64(big).to_double(), content=&quot;18446744073709552000")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">805</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">806</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#cfg(not(target=&quot;js"))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">807</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_uint64(self : UInt64) -&gt; Float = &quot;%u64.to_f32"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">808</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">809</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">810</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#cfg(target=&quot;js")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">811</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_uint64(self : UInt64) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">812</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Float::from_double(self.to_double())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">813</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">814</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">815</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">816</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;Float::from_uint64" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">817</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let n = 42UL</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">818</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(Float::from_uint64(n).to_double(), content=&quot;42")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">819</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let big = 18446744073709551615UL // UInt64::max_value</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">820</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(Float::from_uint64(big).to_double(), content=&quot;18446744073709552000")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">821</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">822</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">823</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">824</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Converts a 64-bit integer to a 32-bit floating-point number. The conversion</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">825</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// may result in loss of precision due to the limited precision of the 32-bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">826</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point format.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">827</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">828</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Parameters:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">829</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">830</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// * &#96;self` : The 64-bit integer value to be converted.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">831</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">832</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Returns a 32-bit floating-point number that represents the input integer</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">833</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// value. Note that for values outside the range of representable 32-bit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">834</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// floating-point numbers, the result will be rounded to the nearest</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">835</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// representable value.</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">836</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">837</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// Example:</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">838</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">839</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``moonbit</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">840</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let n = 42L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">841</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   let f = Float::from_int64(n)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">842</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   // Convert to double for comparison since Float doesn&#39;t implement Show</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">843</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///   inspect(f.to_double(), content=&quot;42")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">844</span>
+          <span class="line-count">0</span>
+          <span class="line-content">/// &#96;``</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">845</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#cfg(not(target=&quot;js"))</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">846</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_int64(self : Int64) -&gt; Float = &quot;%i64.to_f32"</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">847</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">848</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">849</span>
+          <span class="line-count">0</span>
+          <span class="line-content">#cfg(target=&quot;js")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">850</span>
+          <span class="line-count">0</span>
+          <span class="line-content">pub fn Float::from_int64(self : Int64) -&gt; Float {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">851</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  Float::from_double(self.to_double())</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">852</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">853</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">854</span>
+          <span class="line-count">0</span>
+          <span class="line-content">///|</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">855</span>
+          <span class="line-count">0</span>
+          <span class="line-content">test &quot;Float::from_int64" {</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">856</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let n = 42L</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">857</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  let f = Float::from_int64(n)</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">858</span>
+          <span class="line-count">0</span>
+          <span class="line-content">  inspect(f.to_double(), content=&quot;42")</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">859</span>
+          <span class="line-count">0</span>
+          <span class="line-content">}</span>
+        </div>
+        <div class="uncovered-line">
+          <span class="line-number">860</span>
+          <span class="line-count">0</span>
+          <span class="line-content"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

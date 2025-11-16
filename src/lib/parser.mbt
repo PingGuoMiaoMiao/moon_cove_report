@@ -26,7 +26,7 @@ pub fn parse_bisect(input : String) -> Result[CoverageData, String] {
   let identifier = "BISECT-COVERAGE-4"
 
   // 检查文件头
-  if input.starts_with(identifier) == None {
+  if !input.has_prefix(identifier) {
     return Err("Invalid Bisect coverage file format: missing header")
   }
 
@@ -78,6 +78,10 @@ pub fn parse_bisect(input : String) -> Result[CoverageData, String] {
     }
     let filename = tokens[index]
     index += 1
+    // 可选校验：文件名长度与声明长度是否一致
+    if filename.length() != filename_len {
+      println("⚠️ Filename length mismatch: " + filename)
+    }
 
     // 解析点位数组长度
     if index >= tokens.length() {
@@ -101,7 +105,7 @@ pub fn parse_bisect(input : String) -> Result[CoverageData, String] {
         Some(val) => val
         None => return Err("Failed to parse point value: " + tokens[index + i])
       }
-      points = @list.add(points, point_val)
+      points = @list.cons(point_val, points)
     }
     index += points_length
 
@@ -125,14 +129,14 @@ pub fn parse_bisect(input : String) -> Result[CoverageData, String] {
     for i in 0..<point_count {
       if index >= tokens.length() {
         // 如果计数不足，使用0填充
-        counts = @list.add(counts, 0)
+        counts = @list.cons(0, counts)
         continue
       }
       let count_val = match parse_int(tokens[index]) {
         Some(val) => val
         None => 0 // 如果解析失败，使用0
       }
-      counts = @list.add(counts, count_val)
+      counts = @list.cons(count_val, counts)
       index += 1
     }
 
@@ -168,11 +172,11 @@ pub fn parse_bisect(input : String) -> Result[CoverageData, String] {
       if count > 0 {
         file_covered += 1
       }
-      file_points_list = @list.add(file_points_list, CoveragePoint::{
+      file_points_list = @list.cons(CoveragePoint::{
         start_offset,
         end_offset,
         count,
-      })
+      }, file_points_list)
     }
 
     // 添加到文件集
