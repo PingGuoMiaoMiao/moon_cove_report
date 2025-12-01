@@ -278,19 +278,7 @@ fn generate_file_rows(
         // 格式化百分比
         let percent_str = format_percentage(file_percentage)
 
-        // 获取文件的点位覆盖数据
-        let file_cov = match coverage_data.files.get(view.filename) {
-          Some(cov) => cov
-          None => {
-            println(
-              "警告: 未找到文件的覆盖率数据: " + view.filename,
-            )
-            current = current.tail()
-            continue
-          }
-        }
-        let covered_points = file_cov.covered_points
-        let total_points = file_cov.total_points
+        // 若需要点位明细，可在此从 coverage_data.files.get(view.filename) 取出使用
 
         // 拆分文件路径为目录和文件名
         let (dir_part, file_part) = split_path(view.filename)
@@ -316,7 +304,7 @@ fn generate_file_rows(
           "        </a>\n" +
           "      </div>\n"
         rows = rows + row
-        current = current.tail()
+        current = current.unsafe_tail()
       }
       None => break
     }
@@ -371,24 +359,4 @@ fn generate_line_coverage(view : FileCoverageView) -> String {
   }
   lines
 }
-// 辅助函数：计算行覆盖率
-
-///|
-fn calculate_line_coverage(view : FileCoverageView) -> (Int, Int) {
-  let total_lines = view.lines.size()
-  if total_lines == 0 {
-    return (0, 0)
-  }
-
-  // 计算覆盖行数（执行次数大于0的行）
-  let covered_lines = view.lines
-    .values()
-    .fold(init=0, fn(count, line) {
-      if line.count > 0 {
-        count + 1
-      } else {
-        count
-      }
-    })
-  (covered_lines, total_lines)
-}
+// 预留：若需在主页面展示行覆盖统计，可在此添加计算逻辑

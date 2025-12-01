@@ -65,7 +65,7 @@ fn merge_file_coverage(
               end_offset: a_point.end_offset,
               count: a_point.count + b_point.count,
             }
-            Ok(@list.add(points, merged_point))
+            Ok(@list.cons(merged_point, points))
           }
         }
       }

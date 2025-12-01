@@ -19,10 +19,7 @@ pub fn join_path(path1 : String, path2 : String) -> String {
   }
 
   // 移除 path2 开头的分隔符
-  let p2_clean = match p2.starts_with("/") {
-    Some(_) => p2.substring(start=1)
-    None => p2
-  }
+  let p2_clean = if p2.has_prefix("/") { p2.substring(start=1) } else { p2 }
 
   // 使用统一的分隔符拼接路径
   p1_clean + "/" + p2_clean
@@ -57,11 +54,19 @@ pub fn dirname(path : String) -> String {
 
 ///|
 fn basename(path : String) -> String {
+  // 优先查找正斜杠，其次反斜杠；返回最后一个分隔符之后的部分（不包含分隔符）
   match path.rev().find("/") {
-    Some(pos) => path.substring(start=path.length() - pos)
+    Some(pos) => {
+      // pos 是从末尾起的偏移到分隔符位置，原始索引为 length - 1 - pos
+      let slash_idx = path.length() - 1 - pos
+      path.substring(start=slash_idx + 1)
+    }
     None =>
       match path.rev().find("\\") {
-        Some(pos) => path.substring(start=path.length() - pos)
+        Some(pos) => {
+          let slash_idx = path.length() - 1 - pos
+          path.substring(start=slash_idx + 1)
+        }
         None => path
       }
   }
@@ -108,7 +113,7 @@ pub fn save_report(
   try {
     // 确保输出目录存在
     match ensure_output_dir_exists(output_path) {
-      Ok(_) => ignore(Ok(_))
+      Ok(_) => ()
       Err(msg) => return Err(msg)
     }
     @fs.write_string_to_file(output_path, report_html)
@@ -183,7 +188,9 @@ fn find_file_in_directory(dir_path : String, filename : String) -> String? {
           Some(path) => return Some(path)
           None => ignore(())
         }
-      } else if basename(entry) == filename {
+      } else if basename(entry) == filename ||
+        entry.has_suffix("/" + filename) ||
+        entry.has_suffix("\\" + filename) {
         return Some(entry)
       }
     }

@@ -61,6 +61,35 @@ pub fn get_overall_coverage(data : CoverageData) -> Double {
   }
 }
 
+// 计算目录覆盖率（按文件路径包含关系聚合）
+///|
+pub fn get_directory_coverage(
+  data : CoverageData,
+  dir_path : String,
+) -> (Double, Int, Int) {
+  // 规范化目录标记：统一分隔符并确保以 '/' 结尾
+  let norm_dir0 = dir_path.replace(old="\\", new="/")
+  let norm_dir = if norm_dir0.has_suffix("/") { norm_dir0 } else { norm_dir0 + "/" }
+
+  let mut dir_total = 0
+  let mut dir_covered = 0
+  // 遍历文件，匹配到目录的进行聚合
+  data.files.each(fn(filename : String, f : FileCoverage) {
+    let fnorm = filename.replace(old="\\", new="/")
+    if fnorm.contains(norm_dir) || fnorm.has_prefix(norm_dir) {
+      dir_total += f.total_points
+      dir_covered += f.covered_points
+    }
+  })
+  let percent =
+    if dir_total == 0 {
+      0.0
+    } else {
+      dir_covered.to_double() * 100.0 / dir_total.to_double()
+    }
+  (percent, dir_covered, dir_total)
+}
+
 // 导出CSV
 
 ///|

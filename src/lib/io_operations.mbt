@@ -21,7 +21,7 @@ pub fn load_source_files(
   let source_map = Map::new()
 
   // 使用 each 方法遍历文件
-  data.files.each(fn(filename : String, coverage : FileCoverage) {
+  data.files.each(fn(filename : String, _coverage : FileCoverage) {
     // 尝试多种可能的路径格式
     let possible_paths = [
       // 1. 直接使用文件名
